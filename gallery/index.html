@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ru" data-archive="izmailovo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Восточное Измайлово · Галерея</title>
+<style>
+:root{--ink:#193028;--green:#1d3a30;--muted:#536c60;--line:#ccd3c9;--paper:#eff0ea;--accent:#d4fc66;--gap:clamp(16px,3vw,48px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.44 "Segoe UI",Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}
+main{max-width:1500px;padding:0 clamp(16px,4.2vw,70px) 28px;margin:auto}
+button,select,input{font:inherit;color:inherit}
+button,a,select{cursor:pointer;touch-action:manipulation}
+button,a{text-decoration:none;border:0;padding:0;color:inherit;background:none}
+button,a,select{transition:background .16s,color .16s,border-color .16s}
+button:disabled{opacity:.44;cursor:default}
+:focus-visible{outline:3px solid #147552;outline-offset:3px}
+svg{display:block;width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+header,.brand,.links,.pager,.actions,.modes,.filters,.switch,.nav,.search,.details,.tag,.eyebrow,.thumb,.topic,.tool,footer,.status{display:flex;align-items:center;gap:9px}
+header,.pager,.nav,footer,.status{justify-content:space-between}
+header{padding:17px 0;margin:0 0 22px;border-bottom:1px solid var(--line)}
+.brand{font-size:17px;font-weight:680;letter-spacing:-.45px;line-height:1.2}
+.mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#19392f;color:var(--accent)}
+.mark svg{width:25px;height:25px}
+.brand small{color:var(--muted);font-size:14px;font-weight:500;letter-spacing:0;border-left:1px solid var(--line);padding:2px 0 2px 13px;margin-left:5px}
+select{appearance:none;border:0;font-weight:650;background:none;line-height:1.2;padding:6px 29px 6px 11px;letter-spacing:0}
+.version{display:flex;align-items:center;position:relative;border-radius:8px;background:#d3e1d6;font-size:13px}
+.version svg{position:absolute;right:8px;pointer-events:none;width:15px}
+.version:has(select:disabled) svg{display:none}
+select:disabled{opacity:1;cursor:default;padding-right:11px;-webkit-text-fill-color:var(--green)}
+.links{gap:17px;font-size:14px;font-weight:600}
+.tool{border-radius:25px;justify-content:center;padding:10px 17px}
+.tool svg{width:17px;height:17px}
+.game{background:var(--green);color:#fff}
+.game:hover{background:#315a49}
+.report{display:flex;gap:7px;align-items:center}
+.report:hover{text-decoration:underline;text-underline-offset:4px}
+.show{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(277px,1fr);align-items:center;gap:var(--gap);scroll-margin-top:16px}
+#stage{aspect-ratio:1200/744;min-width:0}
+#viewer{height:100%;width:100%;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;user-select:none;color:white;background:#273b34;border-radius:18px;container-type:size}
+#frame{position:relative;height:min(100cqh,100cqw / var(--ratio));width:min(100cqw,100cqh * var(--ratio));--split:38%}
+#frame img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;object-fit:contain}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--split);width:2.5px;transform:translateX(-50%);background:white;box-shadow:0 0 6px #0a171d66;pointer-events:none}
+#divider i,.expand,.circle{display:grid;place-items:center}
+#divider i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;border:3px solid white;background:#173a2ede;backdrop-filter:blur(5px);box-shadow:0 4px 12px #162e2840}
+#divider svg{width:26px;height:18px;stroke-width:2.2}
+#position{position:absolute;inset:0;opacity:0;appearance:none;cursor:ew-resize;touch-action:pan-y pinch-zoom;width:100%;height:100%;margin:0}
+#position::-webkit-slider-thumb{appearance:none;width:2px;height:120px}
+#position::-moz-range-thumb{width:2px;height:120px}
+#frame:has(input:focus-visible) i{outline:4px solid var(--accent)}
+.tag,.expand,.single{position:absolute;top:16px;border-radius:9px;background:#10281fdc;color:white;backdrop-filter:blur(8px)}
+.tag,.single{pointer-events:none;padding:6px 11px;font-size:13px;line-height:1.4;font-weight:650}
+#old,.single{left:16px}
+#new{right:16px;background:var(--accent);color:#14291e}
+.expand{right:16px;top:auto;bottom:16px;width:37px;height:37px;border:1px solid #fff8}
+.expand:hover{background:#0b221b}
+.expand svg{height:18px;width:18px}
+#viewer:not([data-mode=split]) :is(#position,#divider),
+#viewer[data-mode=after] #old,#viewer[data-mode=before] #new,
+#viewer[data-mode=single] :is(#old,#new,#before),#viewer:not([data-mode=single]) .single{display:none}
+#error{position:absolute;padding:12px 15px;background:#153926e8;border-radius:10px;max-width:90%}
+.actions{gap:7px}
+.circle{height:39px;width:39px;border-radius:50%;border:1px solid #a8bbaf}
+.circle:hover:not(:disabled),.modes button:hover,.topic:hover,.switch button:hover{background:#dbe2d8}
+.number{font-size:13px;font-weight:700;letter-spacing:1.6px;color:#50695f;font-variant-numeric:tabular-nums}
+#locate{display:flex;align-items:center;gap:5px;min-height:34px}
+#locate:hover{color:#166348}
+#locate svg{width:15px}
+.eyebrow{margin:clamp(13px,2.5vw,40px) 0 12px;color:#486655;font-size:13px;font-weight:650;gap:8px}
+.eyebrow::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#679074}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3.05vw,47px);line-height:1.06;letter-spacing:-.047em;text-wrap:balance;overflow-wrap:anywhere}
+p{text-wrap:pretty;color:#4c6257}
+#caption{font-size:clamp(15px,1.17vw,18px);line-height:1.48;margin-top:14px}
+.modes{margin-top:clamp(15px,1.9vw,28px);padding:4px;gap:3px;border-radius:13px;background:#dce2d9}
+.modes button{flex:1;border-radius:9px;min-height:37px;font-size:14px;font-weight:600}
+.modes button[aria-pressed=true],.topic[aria-pressed=true]{background:var(--green);color:#fff}
+.help{font-size:13px;color:var(--muted);margin-top:11px}
+#intro{font-size:13px;color:#536a60;line-height:1.48;padding-top:14px;margin-top:clamp(14px,1.7vw,28px);border-top:1px solid var(--line)}
+.catalog{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;scroll-margin-top:12px}
+.nav{flex-wrap:wrap;gap:14px}
+h2{font-size:25px;letter-spacing:-.035em;line-height:1.2}
+.details{gap:19px;flex-wrap:wrap}
+.switch{gap:4px;flex-wrap:wrap}
+.switch button{min-height:37px;padding:7px 13px;border-radius:10px;color:#476154;font-size:14px;font-weight:600}
+.switch button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.count{font-variant-numeric:tabular-nums;font-size:.92em;opacity:.78;margin-left:6px}
+.search{flex:0 1 238px;background:#f8f9f5;border:1px solid var(--line);padding:0 11px;gap:8px;border-radius:11px;color:#536c5e}
+.search input{background:none;border:0;outline:0;min-width:0;width:100%;padding:8px 0;font-size:14px;line-height:22px}
+.search:focus-within{outline:2px solid #147552}
+.search svg{width:17px}
+.filters{margin:15px 0 20px;gap:7px;flex-wrap:wrap}
+.topic{padding:8px 13px;border-radius:24px;border:1px solid #bcc9be;font-size:14px;font-weight:550;gap:5px;line-height:1.3}
+.topic[aria-pressed=true]{border-color:var(--green)}
+.topic .count{margin-left:3px;font-size:12px;font-weight:500}
+.topic[aria-pressed=true] .count{color:var(--accent);opacity:1}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:23px 17px}
+.thumb{text-align:left;align-items:stretch;justify-content:start;flex-direction:column;gap:0;min-width:0;border-radius:12px}
+.thumb figure{margin:0;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1200/744;border-radius:12px;background:#dbe2d9}
+.thumb img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s ease-out}
+.thumb.portrait img{object-fit:contain;background:#2d433a}
+.thumb[aria-current=true] figure{outline:2px solid var(--green);outline-offset:3px}
+.thumb[aria-current=true] b::before{content:"";display:inline-block;background:#287456;border-radius:50%;width:7px;height:7px;vertical-align:2px;margin-right:7px}
+.thumb b{font-size:15px;line-height:1.28;letter-spacing:-.015em;margin-top:11px;font-weight:650;overflow-wrap:anywhere}
+.thumb small{font-size:12px;color:#577164;margin-top:3px}
+.thumb figure span{position:absolute;bottom:8px;right:8px;background:#122d24d9;color:#fff;border-radius:7px;padding:5px}
+.thumb figure svg{width:16px;height:16px}
+.thumb[aria-current=true] figure span{background:var(--accent);color:var(--ink)}
+@media (hover:hover){.thumb:hover img{transform:scale(1.035)}.thumb:hover b{color:#277352}}
+#empty{background:#e4e9df;text-align:center;padding:36px;border-radius:16px}
+#empty button{margin:14px auto 0}
+footer{gap:20px;border-top:1px solid var(--line);margin-top:28px;padding-top:17px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+footer button{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+dialog{padding:0;border:0;max-height:none;max-width:none;width:100vw;height:100dvh;margin:0;background:#0b1712;color:#fff}
+dialog::backdrop{background:#0b1712}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog #viewer{border-radius:0;background:#0b1712}
+.status{padding:10px max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));gap:14px;line-height:1.2}
+.status .circle:hover:not(:disabled){background:#2c4437}
+dialog .number{color:var(--accent)}
+#fullTitle{font-weight:600;text-align:center}
+@media(max-width:1200px){
+  #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  main{padding-inline:25px}
+  .show{grid-template-columns:minmax(0,2.2fr) minmax(290px,1fr);gap:23px}
+  .eyebrow{margin:12px 0 9px}#intro{margin-top:14px;padding-top:11px}
+}
+@media(max-width:975px){
+  main{padding-inline:18px}
+  .show{display:flex;flex-direction:column;gap:14px}
+  #stage,aside{width:100%}
+  aside{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+  .pager{order:-2;flex:auto}.modes{order:-1;width:min(320px,54%);margin:0}
+  #copy{width:100%}.eyebrow{margin:3px 0 6px}#caption{margin:8px 0 0}
+  #intro{margin-top:0;border:0;padding:0}.help{display:none}
+  .catalog{margin-top:16px;padding-top:14px}
+  .details{gap:10px}.switch button{padding-inline:10px}
+  .search{flex:auto;max-width:260px}
+  .brand small{display:none}
+  #grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  main{padding:0 12px 18px}
+  header{padding:12px 0;gap:6px;margin-bottom:13px}
+  .brand{font-size:14px;gap:6px}.mark{width:30px;height:30px;border-radius:8px}.mark svg{width:21px;height:21px}
+  .version{font-size:12px}select{padding:6px 22px 6px 7px}select:disabled{padding-right:7px}.version svg{right:4px}
+  .links{gap:6px}.tool{font-size:13px;padding:8px 11px;gap:5px}
+  .report{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#dde4da}
+  .report span,.game svg{display:none}
+  .show{gap:11px}#viewer{border-radius:13px}
+  .number{font-size:12px;letter-spacing:.3px}
+  .pager,.actions{gap:5px}.circle{height:34px;width:34px}
+  .tag,.single{top:9px;font-size:11px;padding:5px 8px}
+  #old,.single{left:9px}#new{right:9px}
+  .expand{width:34px;height:34px;bottom:9px;right:9px}
+  #divider i{width:39px;height:39px;border-width:2px}
+  .modes{width:51%;padding:3px;gap:1px}
+  .modes button{font-size:12px;min-height:31px}
+  h1{font-size:27px}
+  #caption{font-size:15px}#intro{font-size:12px}
+  .eyebrow{font-size:12px}
+  .nav{gap:12px}.details{width:100%;justify-content:space-between;gap:8px}
+  h2{font-size:22px}
+  .switch{gap:1px}.switch button{font-size:13px;padding:7px 8px}.count{margin-left:4px}
+  .search{max-width:none}.search input{font-size:16px}
+  .topic{font-size:13px;padding:8px 10px;gap:2px}.topic .count{font-size:11px}
+  .filters{margin:12px 0 18px;gap:6px}
+  #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 12px}
+  .thumb figure{border-radius:10px}.thumb b{font-size:14px}.thumb small{font-size:11px}
+  .thumb figure span{bottom:6px;right:6px;padding:4px}
+  .thumb figure svg{height:14px;width:14px}
+  .status{font-size:13px;gap:8px;line-height:1.2}
+}
+@media(max-width:420px){.status .number,#locate svg{display:none}.details{gap:6px}.switch button{padding-inline:6px}}
+@media(max-width:378px){.mark{display:none}}
+@media(max-width:370px){.brand strong{width:90px}.number{font-size:11px}.pager{gap:3px}.actions{gap:3px}.circle{width:30px;height:30px}.details{justify-content:start}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="prevIcon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="nextIcon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="openIcon" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="closeIcon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="pairIcon" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6-14h6v14h-6"/></symbol>
+  <symbol id="stillIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.35"/><path d="M3 17l5-4 4 3 4-5 5 6"/></symbol>
+</svg>
+<main id="top">
+<header>
+  <div class="brand">
+    <span class="mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24V11l6-4v17m5 0V4l5-2v22m5 0V12h-5M1 24h26M5 13h1m-1 4h1m10-9h1m-1 4h1m-1 4h1"/></svg></span>
+    <strong>Восточное Измайлово</strong><small>Галерея</small>
+    <span class="version"><select id="version" aria-label="Версия игры"></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></span>
+  </div>
+  <div class="links">
+    <a class="report" id="report" aria-label="Обзор выпуска" title="Обзор выпуска" href="../versions/v1.1.html"><svg aria-hidden="true"><use href="#pairIcon"/></svg><span>Обзор выпуска</span></a>
+    <a class="tool game" href="../index.html">В игру<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<noscript>Чтобы посмотреть архив, включите JavaScript в браузере.</noscript>
+<section id="show" class="show" aria-label="Просмотр снимков">
+  <div id="stage">
+    <div id="viewer" data-mode="split">
+      <div id="frame">
+        <img id="after" alt="" draggable="false" fetchpriority="high">
+        <img id="before" alt="" draggable="false" fetchpriority="high">
+        <span id="divider" aria-hidden="true"><i><svg viewBox="0 0 26 18"><path d="m8 4-5 5 5 5m10 0 5-5-5-5"/></svg></i></span>
+        <input type="range" id="position" min="0" max="100" step="1" value="38" aria-label="Доля левого кадра">
+      </div>
+      <span class="tag" id="old"></span><span class="tag" id="new"></span>
+      <span class="single">Архивный кадр</span>
+      <button id="expand" class="expand" aria-label="Развернуть на весь экран"><svg aria-hidden="true"><use href="#openIcon"/></svg></button>
+      <p id="error" role="alert" hidden>Не удалось загрузить снимок.</p>
+    </div>
+  </div>
+  <aside>
+    <div class="pager">
+      <button id="locate" title="Перейти к выбранной миниатюре" aria-label="Перейти к выбранной миниатюре">
+        <span class="number" id="number"></span>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+      </button>
+      <div class="actions">
+        <button class="circle prev" aria-label="Предыдущий кадр"><svg aria-hidden="true"><use href="#prevIcon"/></svg></button>
+        <button class="circle next" aria-label="Следующий кадр"><svg aria-hidden="true"><use href="#nextIcon"/></svg></button>
+      </div>
+    </div>
+    <div id="copy" aria-live="polite" aria-atomic="true">
+      <div class="eyebrow" id="chapter"></div>
+      <h1 id="title" tabindex="-1"></h1>
+      <p id="caption"></p>
+    </div>
+    <div class="modes" id="modes" role="group" aria-label="Показать кадр">
+      <button data-mode="before">До</button><button data-mode="split">Вместе</button><button data-mode="after">После</button>
+    </div>
+    <p id="help" class="help">Потяните разделитель, чтобы сравнить кадры.</p>
+    <p id="intro"></p>
+  </aside>
+</section>
+<section class="catalog" aria-labelledby="heading">
+  <div class="nav">
+    <div class="details">
+      <h2 id="heading">Архив</h2>
+      <div class="switch" role="group" aria-label="Тип кадров">
+        <button id="pairs">Сравнения<span class="count"></span></button>
+        <button id="stills">Без пары<span class="count"></span></button>
+      </div>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" placeholder="Найти место или деталь" autocomplete="off" aria-label="Поиск по архиву">
+    </label>
+  </div>
+  <div class="filters" id="topics" role="group" aria-label="Темы архива"></div>
+  <div id="grid"></div>
+  <div id="empty" hidden><h3>Таких кадров не нашлось</h3><button class="tool game" id="clear">Сбросить поиск</button></div>
+</section>
+<footer><span>Игровые снимки · Карта © участники OpenStreetMap</span><button id="back">К началу ↑</button></footer>
+</main>
+<dialog id="full" aria-label="Крупный план">
+  <div class="status">
+    <span id="fullNumber" class="number"></span>
+    <span id="fullTitle" aria-live="polite"></span>
+    <div class="actions">
+      <button class="circle prev" aria-label="Предыдущий кадр"><svg aria-hidden="true"><use href="#prevIcon"/></svg></button>
+      <button class="circle next" aria-label="Следующий кадр"><svg aria-hidden="true"><use href="#nextIcon"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<script>
+'use strict'
+const archive={"topics":{"streets":"Улицы","vehicles":"Транспорт","combat":"Оружие и бой","people":"Персонажи","homes":"Квартиры","winter":"Зима","yards":"Дворы"},"chapters":[{"tag":"v1.1","labels":["До","После"],"intro":"Архив до первой версии в Git (v1.1). Пары показывают отдельные этапы доработки игры. Ранние сборки не нумеровались.","rows":[{"id":"launch-online","chapter":"Первый онлайн","title":"Первый онлайн во дворе 71","caption":"На раннем кадре уже видны кнопки игроков и звука. В v1.1 вдоль дорожки выросли кусты, на фасаде появились объёмные входы и балконы.","labels":["Ранний онлайн","v1.1"],"topic":"yards","before":"frames/a5dc819b0d6c4294bd116c3b.jpg","after":"frames/0e77cb13a052c04970f44fc8.jpg","w":1440,"h":864},{"id":"launch-east","chapter":"Первый онлайн","title":"Магазин на 15-й Парковой","caption":"Сохранились вывеска и ограда. В v1.1 заметны рамы лоджий, стыки панелей, козырёк и отдельные секции витрин.","labels":["Ранний онлайн","v1.1"],"topic":"streets","before":"frames/9856cd4e8e0965d3e5a3cf34.jpg","after":"frames/b9f947b38e39790ec1f47236.jpg","w":1440,"h":864},{"id":"launch-gardens","chapter":"Первый онлайн","title":"Двор у детского сада","caption":"Сравни землю под качелями, фасад за фонарём и новое ограждение площадки. Через листья видны соседние дома.","labels":["Ранний онлайн","v1.1"],"topic":"yards","before":"frames/8414eee29347274e3365567e.jpg","after":"frames/3300a564e5420d253217e5e6.jpg","w":1440,"h":864},{"id":"launch-north","chapter":"Первый онлайн","title":"15-я Парковая у остановки","caption":"У дороги появились разметка и дорожные знаки, а под окнами дома — кустарник. Вдалеке виден остановочный павильон.","labels":["Ранний онлайн","v1.1"],"topic":"streets","before":"frames/0c6cce3438014e7c570c5a4e.jpg","after":"frames/d5e6d2aa99c3dcae7d107f5a.jpg","w":1440,"h":864},{"id":"launch-north-yard","chapter":"Первый онлайн","title":"Площадка у пятиэтажки","caption":"Вместо двух простых конструкций появились цветное покрытие, горка с лесенкой и ограждение. На первом этаже видны решётки.","labels":["Ранний онлайн","v1.1"],"topic":"yards","before":"frames/4699e1f6c022fc745341e621.jpg","after":"frames/5616d922527b13cff1977ba5.jpg","w":1440,"h":864},{"id":"launch-players","chapter":"Первый онлайн","title":"Встреча на бульваре","caption":"Гостевой кадр с Сашей сохранился от более поздней проверки в тот же день. Справа встреча повторена в локальной комнате v1.1.","labels":["Тест вдвоём","v1.1"],"topic":"people","before":"frames/6d8cfdec9b40f96cd0fd9421.jpg","after":"frames/14c6f0d61a39a17e6a806ad2.jpg","w":700,"h":470},{"id":"launch-first","chapter":"Первый запуск","title":"Первая прогулка","caption":"Самый ранний сохранённый кадр, ещё до онлайна. У дома 67 к1 теперь целый ряд витрин. Точку съёмки в v1.1 подобрали по старой миникарте.","labels":["До онлайна","v1.1"],"topic":"streets","before":"frames/b9f2f5aef617bc7ea48d481b.jpg","after":"frames/02cf64ef211fe4d8f4cab48d.jpg","w":1280,"h":768},{"id":"launch-overview","chapter":"Первый запуск","title":"Где заканчивался район","caption":"На первой сборке за несколькими рядами домов начиналось пустое поле. В v1.1 за бульваром видны улицы, школьный стадион и соседние кварталы.","labels":["До онлайна","v1.1"],"topic":"streets","before":"frames/aa8b529e0312e78a03f0a488.jpg","after":"frames/defa8acb720a2904b373d6a2.jpg","w":1280,"h":768},{"id":"detail-corner","title":"Магазины на 13-й Парковой","caption":"У дома 16А появились фонари и парковка. За стеклом витрин видны полки, на дверях — наклейки и ручки.","chapter":"Детали района","topic":"streets","before":"frames/b9872c44349b22ede02b2f5f.jpg","after":"frames/1932ab79a99cfcd0cdae2485.jpg","w":1200,"h":744},{"id":"detail-play67","title":"Площадка у дома 67","caption":"Под цветными башенками теперь двухцветное покрытие. Между горками нарисованы классики.","chapter":"Детали района","topic":"yards","before":"frames/13ca0dcfe38e6ff1d7ccf1d0.jpg","after":"frames/7737c0127f358c49ff515045.jpg","w":1200,"h":744},{"id":"detail-people","title":"Прохожие на бульваре","caption":"Три жителя в одном и том же месте. Изменились пропорции фигур, силуэты одежды и лямки рюкзаков.","chapter":"Детали района","topic":"people","before":"frames/87c146c8de9fae78b7ee230e.jpg","after":"frames/7d97d697ec7f437cd68fca24.jpg","w":1200,"h":744},{"id":"detail-cockpit","title":"За рулём Lancer X","caption":"Над лобовым стеклом появилось зеркало. На приборной панели видны шкалы, а в руках водителя — руль с тремя спицами.","chapter":"Детали района","topic":"vehicles","before":"frames/2d679b146e19dae771601d3c.jpg","after":"frames/49d269962a2a68cf6d88a83c.jpg","w":1200,"h":744},{"id":"detail-night","title":"У подъезда ночью","caption":"Свет над дверью освещает номер подъезда и плитку у крыльца. В квартирах горят отдельные окна.","chapter":"Детали района","topic":"streets","before":"frames/528851e15ebd6407ce657386.jpg","after":"frames/2fe4b6a6d4a5927f7586678a.jpg","w":1200,"h":744},{"id":"detail-snowyard","title":"Зима во дворе дома 67","caption":"Снег на крышах игровых башенок и на дорожке. Сквозь тонкий слой проступает рисунок покрытия.","chapter":"Детали района","topic":"winter","before":"frames/bb8ef6a04f15fdf5a2afd7a5.jpg","after":"frames/4bb0853d307c3a9ed0f46535.jpg","w":1200,"h":744},{"id":"detail-footbridge","title":"Мостик к острову","caption":"Вместо гладкой поверхности у мостика появился деревянный настил. Вдоль перил видны крепления досок и тени от стоек.","chapter":"Детали района","topic":"streets","before":"frames/5a92bba43639262717141765.jpg","after":"frames/fe78d84e0621b71e51319c03.jpg","w":1200,"h":744},{"id":"detail-entrance","title":"Подъезд № 7","caption":"У дома 71 видны кирпичные опоры, козырёк и высокая дверь со стеклянными вставками.","chapter":"Детали района","topic":"yards","before":"frames/992c5d596e18d2b41d879061.jpg","after":"frames/ffafd02f93dbc700c65a3e20.jpg","w":1200,"h":744},{"id":"detail-metro","title":"Метро «Первомайская»","caption":"Сравните букву «М», вывеску и стеклянные стены над лестницей четвёртого входа.","chapter":"Детали района","topic":"streets","before":"frames/e2765c5bd44b21f2b9abebd0.jpg","after":"frames/832569b907388bd9823b52d8.jpg","w":1200,"h":744},{"id":"detail-sixteen","title":"13-я Парковая, 16А","caption":"На углу дома появились плиты тёплого оттенка, тёмные рамы и корзины для кондиционеров.","chapter":"Детали района","topic":"streets","before":"frames/7d53300aa0d21adf0c65beda.jpg","after":"frames/b21611edfc9f446f6cae2049.jpg","w":1200,"h":744},{"id":"detail-slide67","title":"У подножия горки","caption":"У башенки появились ступеньки с поручнями, а у спуска — высокие бортики и пологий выкат.","chapter":"Детали района","topic":"yards","before":"frames/4d2731cd5b88c708f0a96cc7.jpg","after":"frames/e24220120570d400d7ab0207.jpg","w":1200,"h":744},{"id":"detail-swings","title":"Качели у 15-й Парковой","caption":"Два сиденья висят на общей перекладине. Внизу видны крепления металлических опор.","chapter":"Детали района","topic":"yards","before":"frames/b534cb9be61383d4fe5745c0.jpg","after":"frames/bdc585bf37ce38cabd9b649f.jpg","w":1200,"h":744},{"id":"detail-rest","title":"Скамейка под деревом","caption":"Изогнутые подлокотники, деревянные планки с крепежом и перфорированная стенка урны.","chapter":"Детали района","topic":"streets","before":"frames/d8b868f6a2d7c4b9881aa25a.jpg","after":"frames/a7e33a1b030a509dbea6d479.jpg","w":1200,"h":744},{"id":"detail-shelter","title":"Остановка «Московский театр теней»","caption":"Справа от скамьи под навесом появилась схема маршрутов. Сравните стойки и остекление павильона.","chapter":"Детали района","topic":"vehicles","before":"frames/1dab6e4e1c6b53a28e93aada.jpg","after":"frames/1135fefdb0ea60f523cc94b2.jpg","w":1200,"h":744},{"id":"detail-paving","title":"Плитка бульвара","caption":"На дорожке видны разные оттенки плитки, зернистая поверхность и тёмные стыки.","chapter":"Детали района","topic":"streets","before":"frames/158a23e6c1de06d476e6c966.jpg","after":"frames/cb1ad1b0dde522ef26528b62.jpg","w":1200,"h":744},{"id":"detail-kerb","title":"У кромки дороги","caption":"Отдельные бордюрные камни вдоль тротуара. У самой кромки темнеет асфальт.","chapter":"Детали района","topic":"streets","before":"frames/975e00389701b7b978e48ef6.jpg","after":"frames/fa7631f99470f14ffb2359d4.jpg","w":1200,"h":744},{"id":"detail-birch","title":"Летние берёзы","caption":"На светлой коре у каждой берёзы свой узор. В кроне видны мелкие ветки и просветы неба.","chapter":"Детали района","topic":"streets","before":"frames/88aa8cd50e0cfc312878fed8.jpg","after":"frames/f907fde86e05966e3f030670.jpg","w":1200,"h":744},{"id":"detail-trunk","title":"Под кронами","caption":"Тень под деревьями, борозды на стволах и высокая трава вдоль дорожки.","chapter":"Детали района","topic":"streets","before":"frames/be6f7d0050c03421c4512c6c.jpg","after":"frames/59b96d210c58ca0442de9fac.jpg","w":1200,"h":744},{"id":"detail-hedge","title":"Изгородь у дома 71","caption":"Кусты отделяют скамейки от дорожки. Вблизи видны отдельные листья и просветы между ветками.","chapter":"Детали района","topic":"yards","before":"frames/abecbbf3f96239c77a1f8eec.jpg","after":"frames/031d0daeff5844cf88c396ec.jpg","w":1200,"h":744},{"id":"detail-water","title":"Серебряно-Виноградный пруд","caption":"У кромки воды видны тростник и камни. Деревянный настил ведёт на остров.","chapter":"Детали района","topic":"streets","before":"frames/ab009f0abc06c07ac579488c.jpg","after":"frames/d6c661cb5d8dde18ff7eef8b.jpg","w":1200,"h":744},{"id":"detail-loggias","title":"Лоджии на бульваре","caption":"На соседних этажах появились разные занавески, жалюзи и приоткрытые створки.","chapter":"Детали района","topic":"streets","before":"frames/83f3bd06375119eb5b1e37d0.jpg","after":"frames/a6d7fd51bbd79d99d58b2816.jpg","w":1200,"h":744},{"id":"detail-balcony29","title":"Балконы на 15-й Парковой","caption":"Дом 29 к1 со стороны тротуара. За стеклом видны боковые стенки, ограждения и вещи жильцов.","chapter":"Детали района","topic":"streets","before":"frames/d09dffbaa5c1b1c702ed5ab4.jpg","after":"frames/4bcf5a5aa9f9c653154fe706.jpg","w":1200,"h":744},{"id":"detail-balcony30","title":"Лоджии дома 30","caption":"На Измайловском бульваре у соседних квартир появились разные рамы и занавески.","chapter":"Детали района","topic":"streets","before":"frames/beb8c75cdfe320efe0ad3ad2.jpg","after":"frames/f1508c16fd231b35c1fab841.jpg","w":1200,"h":744},{"id":"detail-snowtrees","title":"Берёзы зимой","caption":"Листва уступила место снегу. Хорошо видны тонкие ветви и рисунок коры на стволе.","chapter":"Детали района","topic":"winter","before":"frames/dda6ba37afe47e9c5a7ebcb4.jpg","after":"frames/04f7fdd87129654b39767909.jpg","w":1200,"h":744},{"id":"detail-portrait","title":"Прохожий вблизи","caption":"Очки, пряди волос, воротник и лямки рюкзака. Персонаж стоит прямо перед камерой.","chapter":"Детали района","topic":"people","before":"frames/8cfc25cf6652f1175490917f.jpg","after":"frames/f628d1c056f14ebbfaae90f4.jpg","w":1200,"h":744},{"id":"detail-parked","title":"Дворовая стоянка","caption":"Вблизи видны фары, боковые зеркала, щётки на стекле и силуэты салона.","chapter":"Детали района","topic":"vehicles","before":"frames/882f2a9ee6a40ad7c3921337.jpg","after":"frames/b56a9bd240bc93e62c58da8f.jpg","w":1200,"h":744},{"id":"detail-parkovaya","title":"Окна дома 71","caption":"Тёмное остекление лоджий выделяется на кирпичном фасаде. Внизу видны входы с козырьками.","chapter":"Детали района","topic":"streets","before":"frames/2cab86721734358a6698f2f5.jpg","after":"frames/f71f0d6af3dd171b38665d6c.jpg","w":1200,"h":744},{"id":"detail-porch","title":"Крыльцо дома 29 к1","caption":"Ступени, доска объявлений и защитные решётки у подъезда на 15-й Парковой.","chapter":"Детали района","topic":"yards","before":"frames/c2f2b342261f309b484cae3f.jpg","after":"frames/05e627c30bb8b97afcd352bc.jpg","w":1200,"h":744},{"id":"detail-house30","title":"Измайловский бульвар, 30","caption":"На двери появились ручка и звонок. На первом этаже видны оконные решётки.","chapter":"Детали района","topic":"yards","before":"frames/f291edadfa90642cbd244630.jpg","after":"frames/ca330d85420e2867022b5145.jpg","w":1200,"h":744},{"id":"detail-west","title":"Западная часть бульвара","caption":"Вид с проезжей части на балконы, решётки первого этажа и деревья у дома.","chapter":"Детали района","topic":"streets","before":"frames/b0fef466e360f2402fbfb016.jpg","after":"frames/5295d362e31a1c735c3eacd5.jpg","w":1200,"h":744},{"id":"detail-yards","title":"За домом 67","caption":"В тени деревьев теперь виднее припаркованный автомобиль, дорожку к подъезду и клумбы.","chapter":"Детали района","topic":"yards","before":"frames/5130f8ebd9343baed4a178f0.jpg","after":"frames/90799c1a9748a621107b954d.jpg","w":1200,"h":744},{"id":"detail-boulevard","title":"Летняя аллея","caption":"Деревья разной высоты и густая трава вдоль дорожки меняют рисунок света и тени.","chapter":"Детали района","topic":"streets","before":"frames/0b52fec6072b4063c45488cf.jpg","after":"frames/c3ec02936cab3f508eb4a98a.jpg","w":1200,"h":744},{"id":"detail-traffic","title":"Вдоль витрин","caption":"У магазинов видны стыки тротуарных плит, бордюр и потёртые участки асфальта.","chapter":"Детали района","topic":"streets","before":"frames/fce119d8e3de7f08e7b05d24.jpg","after":"frames/0c804c3378a18fc462ea0a9f.jpg","w":1200,"h":744},{"id":"detail-crossing","title":"Зебра у магазинов","caption":"Сравните белые полосы на проезжей части и переход от плитки к асфальту.","chapter":"Детали района","topic":"streets","before":"frames/7c2674bab75961d16de4ef4f.jpg","after":"frames/066eb913621a74520edad1b6.jpg","w":1200,"h":744},{"id":"detail-arches","title":"Дом с арками","caption":"Измайловский бульвар, 1/28. Вдоль фасада тянется ряд деревьев с разными кронами.","chapter":"Детали района","topic":"streets","before":"frames/536f78fe625b31ee1481ffd8.jpg","after":"frames/7736f8f0557e954f951c8e34.jpg","w":1200,"h":744},{"id":"detail-avenue","title":"Вдоль бульвара","caption":"Обратный вид с аллеи на ряды деревьев, газон и дорожку в тени.","chapter":"Детали района","topic":"streets","before":"frames/2ecb042d9e90d56a68085466.jpg","after":"frames/6208342718454dd9db30d3f1.jpg","w":1200,"h":744},{"id":"detail-dusk","title":"Вечер у витрин","caption":"Низкое солнце освещает облицовку дома и отражается в длинном ряду окон первого этажа.","chapter":"Детали района","topic":"streets","before":"frames/79c369c075ecf7e3ab4fae19.jpg","after":"frames/c4e474d2cc9204d999a0f8a4.jpg","w":1200,"h":744},{"id":"detail-winter","title":"Снег на аллее","caption":"На заснеженной дорожке проступает рисунок плитки. Вдоль неё видны скамейки и тонкие ветви.","chapter":"Детали района","topic":"winter","before":"frames/270b13a85ee52f582aef1a33.jpg","after":"frames/1378c7daf92f9a2f3586b57f.jpg","w":1200,"h":744},{"id":"detail-mobile","title":"Бульвар на узком экране","caption":"Вертикальное окно браузера и низкие настройки графики. Так выглядит аллея при ширине экрана 412 пикселей.","chapter":"Детали района","topic":"streets","before":"frames/bebeaecd252a70e0e2eacc55.jpg","after":"frames/69da9a3fe6144d896e456593.jpg","w":255,"h":523},{"id":"area-rest","title":"Цветы у скамьи","caption":"У скамьи на Измайловском бульваре теперь растут хосты и цветы. У земли видны мелкие камни.","chapter":"Благоустройство","topic":"streets","before":"frames/34766309e1690166b7f3d52f.jpg","after":"frames/a2c510b3c6b8a9bd0afe10a9.jpg","w":1152,"h":704},{"id":"area-seventh","title":"Переход у 7-й Парковой","caption":"К зебре ведут понижения бордюров. Перед выходом на дорогу появилась рельефная плитка.","chapter":"Благоустройство","topic":"streets","before":"frames/c40eeb00dedc2e8950f5995b.jpg","after":"frames/2dba0373568c61b992041d9e.jpg","w":1152,"h":704},{"id":"area-house","title":"Измайловский бульвар, 22","caption":"У входа видны ступени, облицовка, адресная табличка и перила за окнами лестницы.","chapter":"Благоустройство","topic":"yards","before":"frames/f27f00e57ec6ba50330821c2.jpg","after":"frames/90f0e5efec16cb76372ede59.jpg","w":1152,"h":704},{"id":"area-verge","title":"Посадочная площадка","caption":"От остановки до проезжей части проложили плитку. У бордюра появилась жёлтая линия, на асфальте — зигзаг.","chapter":"Благоустройство","topic":"vehicles","before":"frames/b6c79bb14c59dd1a35c3f234.jpg","after":"frames/4c9f3bee86e9c96f723dd52a.jpg","w":1152,"h":704},{"id":"area-flowers","title":"Цветник у 6-й Парковой","caption":"На месте газона появились полосы цветущих летников и невысокая каменная кромка.","chapter":"Благоустройство","topic":"streets","before":"frames/729613d7af6cfcc1ce665b52.jpg","after":"frames/8d22613527f726e92a1b8818.jpg","w":1152,"h":704},{"id":"area-plaza","title":"Площадь у «Софии»","caption":"На площади видны полосы тёмного камня, цветы у скамеек и подсвеченные витрины.","chapter":"Благоустройство","topic":"streets","before":"frames/c7b3a4688de117bfee529ec4.jpg","after":"frames/5b35e843a212cba6bc07ebf3.jpg","w":1152,"h":704},{"id":"area-corner","title":"Сиреневый бульвар, 31","caption":"Стекло отражает улицу. Над закруглённым витражом видны отдельные плиты облицовки.","chapter":"Благоустройство","topic":"streets","before":"frames/e4c0fc1c72a7f9f623fb5921.jpg","after":"frames/f5d6a8f727dd730414b0586d.jpg","w":1152,"h":704},{"id":"area-tram","title":"Трамвай на Первомайской","caption":"Переход ведёт к трамвайным путям. У дороги видны жёлтая плитка и основание знака.","chapter":"Благоустройство","topic":"vehicles","before":"frames/f2fbea37117c14d7f24ce2d9.jpg","after":"frames/bf33229792eb644c93e74fb8.jpg","w":1152,"h":704},{"id":"area-winter","title":"Зимой у 7-й Парковой","caption":"Под снегом проступают края плит. Вдоль проезжей части видны стыки бордюрных камней.","chapter":"Благоустройство","topic":"winter","before":"frames/ca81d713c2ec67039cedd3f9.jpg","after":"frames/41039ea8d12a7838d3250c33.jpg","w":1152,"h":704},{"id":"area-alley","title":"Дом через аллею","caption":"Вид на жилой дом с противоположной стороны улицы. Обратите внимание на тротуар и нижний ряд окон.","chapter":"Благоустройство","topic":"streets","before":"frames/798c299f10d52621cb53d1f6.jpg","after":"frames/701b1f2ed6af37dcca56314c.jpg","w":1152,"h":704},{"id":"area-approach","title":"Два перехода","caption":"На углу появились пологие спуски, жёлтая плитка и узкая полоска газона между дорожками.","chapter":"Благоустройство","topic":"streets","before":"frames/a18cbd3b7d69e699e3c6bf6a.jpg","after":"frames/3fe6207d2b662a457b676f39.jpg","w":1152,"h":704},{"id":"area-avenue","title":"Вдоль скамеек","caption":"Под деревьями разбили цветники, а за скамьями появились низкорослые растения.","chapter":"Благоустройство","topic":"streets","before":"frames/c872a65ceebba7c9c98084d3.jpg","after":"frames/50a67863d2f69d8d2c5df117.jpg","w":1152,"h":704},{"id":"area-bed","title":"Цветы у «Софии»","caption":"В прямоугольной кадке рядом со скамьёй видны листья и цветы разных оттенков.","chapter":"Благоустройство","topic":"streets","before":"frames/fd6c3dbd267ad766d3e771ce.jpg","after":"frames/e99691ce4bcd579344184976.jpg","w":1152,"h":704},{"id":"area-central","title":"Угол у перехода","caption":"Вид с дорожки на пересечение бульвара и улицы. У изгороди появились небольшие цветники.","chapter":"Благоустройство","topic":"streets","before":"frames/9e4bb575d15ee79c26c34d7a.jpg","after":"frames/e650229f09e9123101cd4ca7.jpg","w":1152,"h":704},{"id":"area-dusk","title":"«София» на закате","caption":"Вечернее небо отражается в витраже. Внизу стали заметнее витрины и двери.","chapter":"Благоустройство","topic":"streets","before":"frames/f617847ceefdd7f370dff34f.jpg","after":"frames/ee3b5fcd8d48619274c42b99.jpg","w":1152,"h":704},{"id":"area-gardens","title":"Подход к зебре","caption":"Рельефная плитка у перехода со стороны газона и тонкая кромка у края проезжей части.","chapter":"Благоустройство","topic":"streets","before":"frames/51fb1fa85940090ca9729c0d.jpg","after":"frames/83292969fabcb6a71ea570af.jpg","w":1152,"h":704},{"id":"area-kerbs","title":"Кромка вдоль бульвара","caption":"Невысокий бордюр огибает газон и подводит к жёлтым плитам у перекрёстка.","chapter":"Благоустройство","topic":"streets","before":"frames/04334fa7c15da78620fcd6bf.jpg","after":"frames/7d05a0fc5d74b743c20554cf.jpg","w":1152,"h":704},{"id":"area-mobile","title":"Переход на узком экране","caption":"Из вертикального окна браузера видны знак перехода и край бульвара у витрин.","chapter":"Благоустройство","topic":"streets","before":"frames/056a9d1c36f3a72919c6b71b.jpg","after":"frames/153611fd3d13c7afa7b6984e.jpg","w":255,"h":523},{"id":"area-night","title":"Вечерняя площадь","caption":"У освещённых витрин можно рассмотреть форму плит, скамейки и цветы в тени.","chapter":"Благоустройство","topic":"streets","before":"frames/54deca21fcb931f15a874e4f.jpg","after":"frames/f8025a519321646be2793cc5.jpg","w":1152,"h":704},{"id":"area-park9","title":"У 9-й Парковой","caption":"С обеих сторон зебры теперь видны плавные съезды с тротуара.","chapter":"Благоустройство","topic":"streets","before":"frames/47afb7f2f463f578b51dbdf5.jpg","after":"frames/b437f9d4f61d44966d0bf096.jpg","w":1152,"h":704},{"id":"area-paving","title":"Плиты в тени","caption":"На дальнем плане у изгороди появились цветы. Вблизи видна фактура дорожки.","chapter":"Благоустройство","topic":"streets","before":"frames/99f2555bdd380b95f36bd5e4.jpg","after":"frames/2a74e17cba9501d5730d5630.jpg","w":1152,"h":704},{"id":"area-phone","title":"Бордюр на узком экране","caption":"Вертикальный вид на дорожку и примыкание газона к проезжей части.","chapter":"Благоустройство","topic":"streets","before":"frames/648b8392ef087909796e8cfe.jpg","after":"frames/efb0c656502f41b04e1ef8e4.jpg","w":255,"h":523},{"id":"area-shelter","title":"Тротуар у витражей","caption":"Вдоль дорожки и ограды у дома видны новые кромки и основание фонарного столба.","chapter":"Благоустройство","topic":"streets","before":"frames/93ff6fe8dabefb0d1e6bae8f.jpg","after":"frames/2cd7e0130d9f74f4000f8bd5.jpg","w":1152,"h":704},{"id":"area-sofia","title":"Вход в «Софию»","caption":"Вывеска над стеклянным фасадом, тёмные полосы на площади и оформление витрин первого этажа.","chapter":"Благоустройство","topic":"streets","before":"frames/097b6c68ca5592331e358aa2.jpg","after":"frames/a3211cfba62ab10a178ee8dd.jpg","w":1152,"h":704},{"id":"area-square","title":"Вдоль площади","caption":"Вид от скамьи на линию витрин. У дороги видна полоса из плит другого оттенка.","chapter":"Благоустройство","topic":"streets","before":"frames/02b1455ffbdac09a4cbc89f1.jpg","after":"frames/4d823aef2cdd0d0344ddbe94.jpg","w":1152,"h":704},{"id":"area-stone","title":"Камень и асфальт","caption":"Сравните кромку тротуара у входа в магазин. Прохожий в кадре успел подойти ближе.","chapter":"Благоустройство","topic":"streets","before":"frames/685f7c5d53d6a066f1e00343.jpg","after":"frames/af85822efca99a76a8cda785.jpg","w":1152,"h":704},{"id":"area-stop","title":"Остановка через дорогу","caption":"Со стороны ограды хорошо видны жёлтая разметка у павильона и посадочная площадка.","chapter":"Благоустройство","topic":"vehicles","before":"frames/b0b2138f9102171c7634c42a.jpg","after":"frames/5fb52dca2bed649e86f0b1d8.jpg","w":1152,"h":704},{"id":"area-west","title":"Тротуар под окнами","caption":"У края газона вдоль первого этажа появились бордюрные камни.","chapter":"Благоустройство","topic":"streets","before":"frames/e063a66b02e7461a6e37a8d9.jpg","after":"frames/2c0c684e912ec156dd96868b.jpg","w":1152,"h":704},{"id":"street-sofia","title":"Фасад «Софии»","caption":"Изогнутая граница между стеклом и камнем, новая вывеска и входные двери на Сиреневом бульваре.","chapter":"Первые улицы","topic":"streets","before":"frames/395e611f0b904618d0f3f5cf.jpg","after":"frames/041ce69c13c0ba9eee7a061b.jpg","w":1200,"h":744},{"id":"street-alleya","title":"Дорожка бульвара","caption":"На месте серой дорожки появилась плитка. У скамьи изменилась форма урны и спинки.","chapter":"Первые улицы","topic":"streets","before":"frames/67ea1bdc75ccb6c2fa56f406.jpg","after":"frames/69a1bb35f91aa0ad1c53ffb7.jpg","w":1200,"h":744},{"id":"street-bench","title":"У фонарного столба","caption":"Скамейка между 13-й и 15-й Парковыми. Рядом с ней теперь плитка, у дорожки видна урна с крышкой.","chapter":"Первые улицы","topic":"streets","before":"frames/397fd8ce2afe643d1b455d85.jpg","after":"frames/ba77f99e21cc37093532653b.jpg","w":1200,"h":744},{"id":"street-shops","title":"Витрины дома 67 к1","caption":"Большие стёкла первого этажа выходят на Измайловский бульвар. На них появились круглые вывески.","chapter":"Первые улицы","topic":"streets","before":"frames/a823dc2e1bb02aee552912ce.jpg","after":"frames/27806865ee088511fdfeb902.jpg","w":1200,"h":744},{"id":"street-crossing","title":"Перекрёсток у дома 67","caption":"На месте серого тротуара появилась брусчатка с жёлтой полосой перед зеброй.","chapter":"Первые улицы","topic":"streets","before":"frames/0de65e8722fb8dfadaf9bfe5.jpg","after":"frames/5d274ecdd199196b8944e38d.jpg","w":1200,"h":744},{"id":"street-parkovaya","title":"15-я Парковая","caption":"Летний вид на дом 71. Сравните остекление, кирпичные простенки и деревья у тротуара.","chapter":"Первые улицы","topic":"streets","before":"frames/5ab4044256900ba49c9e91a6.jpg","after":"frames/b3b5692beec5f4e332292132.jpg","w":1200,"h":744},{"id":"street-yard","title":"Во дворе дома 67 к1","caption":"Вид от проезда в сторону подъездов. Рядом с припаркованной машиной видны стволы деревьев и изгороди.","chapter":"Первые улицы","topic":"yards","before":"frames/c2145c22922c818761e2e30b.jpg","after":"frames/975bcb8e55b985d6b7458d7f.jpg","w":1200,"h":744},{"id":"street-metro","title":"Площадка у метро","caption":"Площадка перед четвёртым входом на «Первомайскую». Подход к лестнице выложили плиткой.","chapter":"Первые улицы","topic":"streets","before":"frames/c22e7d9eca3394f72d1e7d83.jpg","after":"frames/5ae21c93ba3cceed526b2706.jpg","w":1200,"h":744},{"id":"street-mall","title":"ТЦ «Щёлковский»","caption":"На стеклянной стене торгового центра появилась эмблема, под ней — ряд входных дверей.","chapter":"Первые улицы","topic":"streets","before":"frames/9003404995f596fc13e6c7a2.jpg","after":"frames/11d92b7a9c652442db069fd8.jpg","w":1200,"h":744},{"id":"street-centre","title":"Центр «Первомайский»","caption":"Рядом с трамвайной линией видны вывески над входом и отдельные секции витража.","chapter":"Первые улицы","topic":"streets","before":"frames/201ebfb5ca9a15dfda9fb1dd.jpg","after":"frames/70ddca2b33305a21ce2f58af.jpg","w":1200,"h":744},{"id":"street-winter","title":"Зимняя скамья","caption":"На заснеженной дорожке у бульвара у скамейки изменилась спинка. Видны яркие доски и опоры.","chapter":"Первые улицы","topic":"winter","before":"frames/5fa75f0eb396c316dca8d539.jpg","after":"frames/46a1a6bb5642ed26537d5194.jpg","w":1200,"h":744},{"id":"street-mobile","title":"Вечерние витрины","caption":"Вертикальный вид с низкими настройками графики. Сравните свет за стеклом и отражения на дороге.","chapter":"Первые улицы","topic":"streets","before":"frames/4bbb7b9f7ee87220dee29c77.jpg","after":"frames/49234beafc69d1ec302f6303.jpg","w":255,"h":523},{"id":"first-house67","title":"Измайловский бульвар, 67 к1","caption":"Архивный вид на торговую линию и жилые этажи. У дома изменились облицовка, балконы и оформление первого этажа.","chapter":"Первые дома","topic":"streets","before":"frames/ffca47f11ba109f897155efa.jpg","after":"frames/78d05bbcfce59039e8da83ef.jpg","w":1440,"h":864},{"id":"season-metro","title":"Два сезона у «Первомайской»","caption":"Один и тот же вход в метро летом и зимой. Сравните кроны деревьев, газоны и дорожки.","chapter":"Времена года","labels":["Лето","Зима"],"topic":"winter","before":"frames/712f59d31001dcfb5c5ee8fe.jpg","after":"frames/496f7a402918b0bc34685076.jpg","w":1100,"h":672},{"id":"plan-bedroom","title":"Комната Олега","caption":"Стол и кровать заняли самую большую комнату. Окна выходят на 15-ю Парковую. После перепланировки точка съёмки немного сместилась.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/8e9f28923f9e7eb64cb6d90f.jpg","after":"frames/99e78347cece857156be93a4.jpg","w":1200,"h":744},{"id":"plan-desk","title":"Стол у окна","caption":"В комнате Олега рабочее место осталось у окна, рядом появилась тумба. Кадры сняты под немного разными углами.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/746dc84cc4e155aba1148f49.jpg","after":"frames/058ff70c1b5b79a1c20b559e.jpg","w":1200,"h":744},{"id":"plan-computer","title":"Рабочее место сверху","caption":"На столе появились наушники и клавиатура. Сравните расположение кресла и системного блока рядом с кроватью.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/103c32bc5f191904bf409c94.jpg","after":"frames/b009ade8fe7b9a0796c88b5b.jpg","w":1200,"h":744},{"id":"plan-bed","title":"Спальное место","caption":"Кровать стоит между шкафом и столом. Над изголовьем разместили полку с проектором.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/1c5d01a19ceb5980795477bb.jpg","after":"frames/5edfaf78dffacb2ea5117b07.jpg","w":1200,"h":744},{"id":"plan-wardrobe","title":"Шкаф у входа","caption":"У двери комнаты Олега стоит светлый шкаф с гирляндой. Камера немного сместилась вместе с дверным проёмом.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/9e299ab39fc463ce52c08a71.jpg","after":"frames/91ee039ad0a6471e2ae77b45.jpg","w":1200,"h":744},{"id":"plan-grandma","title":"Комната бабушки","caption":"Вместо кровати у противоположной стены теперь стоит диван. Окно выходит во внутренний двор.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/03978866abaea7e8582e3043.jpg","after":"frames/e7cb43d3c0b41c265416e4fb.jpg","w":1200,"h":744},{"id":"plan-bathroom","title":"План ванной","caption":"Расположение раковины, стиральной машины и полок в большом санузле.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/98887b542cd7ce888c983e36.jpg","after":"frames/4b5e989bf8dd2d9d658e7302.jpg","w":1200,"h":744},{"id":"plan-wc","title":"Малый санузел","caption":"В отдельной комнате у входа видны полка с бытовой химией и отделка стен.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/c16e44f9f6b8a1878ad9cd58.jpg","after":"frames/0d0a154dd32d6d308e042247.jpg","w":1200,"h":744},{"id":"plan-kitchen","title":"Кухня с выходом на лоджию","caption":"Обеденный стол у окна, вдоль правой стены — кухонный гарнитур и техника.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/fa9bb6da30b9be4b4a77da00.jpg","after":"frames/28bb8d832508c68833a12db9.jpg","w":1200,"h":744},{"id":"plan-balcony","title":"Лоджия со стороны кухни","caption":"С узкой лоджии можно посмотреть во двор. У стены появились складной стул и бытовые мелочи.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/1a74ed4056fe5ebb0d21d79b.jpg","after":"frames/45be85c9c5c29a055cba6fa0.jpg","w":1200,"h":744},{"id":"plan-mobile","title":"План комнаты на телефоне","caption":"Вертикальный вид на рабочий стол, край кровати и окно на низких настройках графики.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/6d6af410a3c6f1d6a13e882a.jpg","after":"frames/4916de094640d8c82b78c2d8.jpg","w":255,"h":523},{"id":"view-road-view","title":"Окно на 15-ю Парковую","caption":"Из комнаты Олега видны проезжая часть, машины и здания на другой стороне улицы.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/38f35ed2700aad31b3b90b94.jpg","after":"frames/fdc5f7de87f8a4ef8e11d706.jpg","w":1200,"h":744},{"id":"view-window","title":"Вид во двор с 11-го этажа","caption":"Из окна со стороны двора видны дорожки, скамьи и окна противоположного крыла.","chapter":"Олег · планировка","labels":["Старый план","Новый план"],"topic":"homes","before":"frames/06213188b89d7866957a08d6.jpg","after":"frames/0fa59beb63854160d4a7be90.jpg","w":1200,"h":744},{"id":"oleg-wide","title":"Комната Олега от двери","caption":"Кровать и стол у окна, напротив — место для проектора. В центре комнаты хорошо видны стыки досок пола.","chapter":"Квартира Олега","topic":"homes","before":"frames/b2829590467954673c838ee7.jpg","after":"frames/6b4cff9a4758511928e1e878.jpg","w":1200,"h":744},{"id":"oleg-desk","title":"Кресло у рабочего стола","caption":"Сравните обивку кресла, шторы, фактуру стены и край одеяла.","chapter":"Квартира Олега","topic":"homes","before":"frames/058ff70c1b5b79a1c20b559e.jpg","after":"frames/cf12203e6dedf44d5af6a8df.jpg","w":1200,"h":744},{"id":"oleg-computer","title":"Компьютер Олега","caption":"Наушники, клавиатура и системный блок с подсвеченными вентиляторами рядом с монитором.","chapter":"Квартира Олега","topic":"homes","before":"frames/b009ade8fe7b9a0796c88b5b.jpg","after":"frames/1e732ece3f47ed5da9dd0fb1.jpg","w":1200,"h":744},{"id":"oleg-bedroom","title":"Спальня с рабочим местом","caption":"Вид со стороны окна на рабочее кресло, тумбу и светлое одеяло.","chapter":"Квартира Олега","topic":"homes","before":"frames/99e78347cece857156be93a4.jpg","after":"frames/c9e3eccbe002b619b45f29d9.jpg","w":1200,"h":744},{"id":"oleg-bed","title":"Постель и проектор","caption":"На одеяле видны складки и рисунок ткани. Над кроватью стоит проектор.","chapter":"Квартира Олега","topic":"homes","before":"frames/5edfaf78dffacb2ea5117b07.jpg","after":"frames/b0e198bb41154706f5ecad58.jpg","w":1200,"h":744},{"id":"oleg-wardrobe","title":"Гирлянда на дверцах","caption":"На дверцах шкафа висит гирлянда. У стены и под креслом видны тени на паркете.","chapter":"Квартира Олега","topic":"homes","before":"frames/91ee039ad0a6471e2ae77b45.jpg","after":"frames/7d33c0a96c4dd06b30bcb506.jpg","w":1200,"h":744},{"id":"oleg-mirror","title":"Столик у зеркала","caption":"Возле зеркала стоят небольшие флаконы. Справа за шторой видно окно.","chapter":"Квартира Олега","topic":"homes","before":"frames/312dd88fe1c9b49d8fb7bee5.jpg","after":"frames/804f829b69bb47f7cb2fbeaf.jpg","w":1200,"h":744},{"id":"oleg-chair","title":"Вечер в комнате Олега","caption":"Свет проектора падает на стену у зеркала и на деревянную поверхность столика.","chapter":"Квартира Олега","topic":"homes","before":"frames/928020fc27e4b0bcd5d2d105.jpg","after":"frames/c08e356ad2a9db55c87de840.jpg","w":1200,"h":744},{"id":"oleg-projector","title":"Проекция на стене","caption":"В темноте видны экран напротив кровати, зеркало и кресло у столика.","chapter":"Квартира Олега","topic":"homes","before":"frames/daaaaafaf554d80946b05388.jpg","after":"frames/464b56764dd3a95da73268f4.jpg","w":1200,"h":744},{"id":"oleg-grandma","title":"У окна в комнате бабушки","caption":"На светлых шторах видны складки. У окна стоят цветы, а напротив дивана — телевизор.","chapter":"Квартира Олега","topic":"homes","before":"frames/e7cb43d3c0b41c265416e4fb.jpg","after":"frames/c980f37e7735100ff85b5f7b.jpg","w":1200,"h":744},{"id":"oleg-living","title":"Диван в комнате бабушки","caption":"Общий вид на диван, журнальный столик, шкафы и шторы со стороны двери.","chapter":"Квартира Олега","topic":"homes","before":"frames/183d459b69e367cb4c7d34df.jpg","after":"frames/96a09d5f3567e2c47bea26bb.jpg","w":1200,"h":744},{"id":"oleg-sofa","title":"Кресло и торшер","caption":"Мягкий свет лампы падает на красный плед, подушки и обивку дивана.","chapter":"Квартира Олега","topic":"homes","before":"frames/ffd04c33a1ac2910642462c0.jpg","after":"frames/0a110af4c996fc8c77b3e58a.jpg","w":1200,"h":744},{"id":"oleg-hall","title":"У входной двери","caption":"Прихожая с вешалкой, куртками и яркой кепкой. Сравните мелкие детали у дверной ручки.","chapter":"Квартира Олега","topic":"homes","before":"frames/967877a8682043814f597817.jpg","after":"frames/3e2976531dd91e4462da9599.jpg","w":1200,"h":744},{"id":"oleg-entry","title":"Из прихожей в комнаты","caption":"Вдоль узкого коридора видны плинтусы и дверные проёмы. У входа — домашние вещи.","chapter":"Квартира Олега","topic":"homes","before":"frames/3ee4839ea2d7435188efba9d.jpg","after":"frames/197a4eccc7d13ac7bfef6890.jpg","w":1200,"h":744},{"id":"oleg-passage","title":"Центральный коридор","caption":"Слева видны двери кухни и комнаты бабушки. Справа находится комната Олега, вдалеке — прихожая.","chapter":"Квартира Олега","topic":"homes","before":"frames/bc66e747e1af0a2708903e2e.jpg","after":"frames/7bf1db785cf17707242e9f63.jpg","w":1200,"h":744},{"id":"oleg-bathroom","title":"Ванная у Олега","caption":"За раковиной и стиральной машиной видны швы плитки. На столешнице стоят флаконы.","chapter":"Квартира Олега","topic":"homes","before":"frames/4b5e989bf8dd2d9d658e7302.jpg","after":"frames/a3efbf70c8e12cba6bc3e6a9.jpg","w":1200,"h":744},{"id":"oleg-wc","title":"Гостевой санузел","caption":"Полка, небольшой шкаф и рулон бумаги на фоне светлой плитки.","chapter":"Квартира Олега","topic":"homes","before":"frames/0d0a154dd32d6d308e042247.jpg","after":"frames/86024516b790012f1e70b44a.jpg","w":1200,"h":744},{"id":"oleg-kitchen","title":"Кухня у Олега","caption":"На рабочей поверхности видны мелкая техника и посуда. За окном — противоположное крыло дома.","chapter":"Квартира Олега","topic":"homes","before":"frames/28bb8d832508c68833a12db9.jpg","after":"frames/9a764e25dd225006ac80188f.jpg","w":1200,"h":744},{"id":"oleg-cooker","title":"У варочной панели","caption":"Вдоль столешницы стоят ножи, кухонные приборы и посуда. Внизу видна духовка.","chapter":"Квартира Олега","topic":"homes","before":"frames/9e0d5668d2bfebb10e5de03b.jpg","after":"frames/893479ae1f0a61169113996d.jpg","w":1200,"h":744},{"id":"oleg-supper","title":"За обеденным столом","caption":"С места у окна можно рассмотреть рисунок скатерти, посуду и корзину с фруктами.","chapter":"Квартира Олега","topic":"homes","before":"frames/17fa5331d54e7f00c72f6e5f.jpg","after":"frames/4b0c9c1e27122a530e7e787c.jpg","w":1200,"h":744},{"id":"oleg-balcony","title":"Вдоль лоджии","caption":"Свет из окна отражается в стекле лоджии. Вдоль стены стоят небольшие вещи.","chapter":"Квартира Олега","topic":"homes","before":"frames/45be85c9c5c29a055cba6fa0.jpg","after":"frames/895ae40d64e405ee30c9ea54.jpg","w":1200,"h":744},{"id":"oleg-mobile","title":"Комната Олега на телефоне","caption":"Вид на кровать и рабочий стол в вертикальном окне браузера с низким качеством графики.","chapter":"Квартира Олега","topic":"homes","before":"frames/4916de094640d8c82b78c2d8.jpg","after":"frames/ff743c9a620e1f846e1506ad.jpg","w":255,"h":523},{"id":"nikita-lounge","title":"Гостиная Никиты","caption":"Вид на изумрудный угловой диван, ёлку и настенное панно с луной. Сравните ткань обивки и складки штор.","chapter":"Квартира Никиты","topic":"homes","before":"frames/645bccafa29dcb9caf99782b.jpg","after":"frames/9deda240b61bb94810f74e2b.jpg","w":1200,"h":744},{"id":"nikita-sofa","title":"Зелёный диван","caption":"На диване видны подушки, пульт и небольшие предметы. Вблизи заметна фактура ткани.","chapter":"Квартира Никиты","topic":"homes","before":"frames/71f998ff1660e7e07d776f1d.jpg","after":"frames/8664049ef119c918cee65b5f.jpg","w":1200,"h":744},{"id":"nikita-tree","title":"Ёлка у стены","caption":"Справа от лунного панно стоит украшенная ёлка. На ветках видны шары и нити гирлянды.","chapter":"Квартира Никиты","topic":"homes","before":"frames/b949e26c907ffee4df403f30.jpg","after":"frames/ae8c3d14b1458fbb8d41ad7d.jpg","w":1200,"h":744},{"id":"nikita-glass","title":"Стеклянная перегородка","caption":"Телевизор стоит перед стеклянной перегородкой. За ней светится гирлянда в спальне.","chapter":"Квартира Никиты","topic":"homes","before":"frames/249c437d368654236dd3c3d1.jpg","after":"frames/7158df3bb65521ae71924e99.jpg","w":1200,"h":744},{"id":"nikita-dinner","title":"За круглым столом","caption":"Между кухней и диваном стоят круглый стол и два светлых стула. Над ними — кондиционер.","chapter":"Квартира Никиты","topic":"homes","before":"frames/2c00fb076a62c5af4e1ce477.jpg","after":"frames/ea38717680c4f8b11804f3e3.jpg","w":1200,"h":744},{"id":"nikita-bed","title":"Спальня Никиты","caption":"Рядом с изголовьем свисают светильники. На кровати видны фактура зелёного пледа и подушки.","chapter":"Квартира Никиты","topic":"homes","before":"frames/e385f0af4a3e5929bca1f4ea.jpg","after":"frames/302f27c127de3ca3ec4459c6.jpg","w":1200,"h":744},{"id":"nikita-cat","title":"Кот на кровати","caption":"Свет гирлянды падает на плед и серого кота. Рядом с подушками лежит игрушка.","chapter":"Квартира Никиты","topic":"homes","before":"frames/5da7d805bd1c5ab2b005db41.jpg","after":"frames/73526df4a13e27c68c0ced3c.jpg","w":1200,"h":744},{"id":"nikita-screen","title":"Экран и гирлянды","caption":"Ракурс со стороны спальни. На границе комнат видны рамка телевизора, перегородка и огни гирлянды.","chapter":"Квартира Никиты","topic":"homes","before":"frames/8aff45e91c9ad31b3314e527.jpg","after":"frames/53a19ede85aa28a03ac8069a.jpg","w":1200,"h":744},{"id":"nikita-kitchen","title":"Кухня у Никиты","caption":"Серая мебель огибает угол. Под верхними шкафами видны посуда, техника и светлая столешница.","chapter":"Квартира Никиты","topic":"homes","before":"frames/503aa92beeb95548ae247482.jpg","after":"frames/8892b96ff2e3247a9f67a47d.jpg","w":1200,"h":744},{"id":"nikita-sink","title":"У кухонной мойки","caption":"Слева видны магниты на холодильнике. На столешнице у мойки стоят бутылочки и кухонные принадлежности.","chapter":"Квартира Никиты","topic":"homes","before":"frames/6b23d64c872ad86b96f3f72d.jpg","after":"frames/01dbed8b2298e2ae5cd64484.jpg","w":1200,"h":744},{"id":"nikita-stove","title":"Плита и вытяжка","caption":"В углу видны чёрная вытяжка, плита и духовка. На рабочем столе — разделочные доски и посуда.","chapter":"Квартира Никиты","topic":"homes","before":"frames/256adf0a4aca39b91325931e.jpg","after":"frames/973316f9c8c2296f664235ae.jpg","w":1200,"h":744},{"id":"nikita-coat","title":"Куртки в прихожей","caption":"Крючки над деревянной скамьёй, верхняя одежда и узкое зеркало рядом с дверью.","chapter":"Квартира Никиты","topic":"homes","before":"frames/1ef069a811fae082c2cabbc2.jpg","after":"frames/09b21ce854aeb82b9e820637.jpg","w":1200,"h":744},{"id":"nikita-corridor","title":"Коридор у Никиты","caption":"Светлая дорожка пола ведёт к дальней комнате. Слева видна дверь в ванную.","chapter":"Квартира Никиты","topic":"homes","before":"frames/bae30fd08c83e43fbe34e2d3.jpg","after":"frames/32ec9939e926bfb8b54a7a8a.jpg","w":1200,"h":744},{"id":"nikita-closet","title":"Гардеробная","caption":"Стеллажи из тёмного металла, сложенное бельё, цветные коробки и ряд вешалок.","chapter":"Квартира Никиты","topic":"homes","before":"frames/f268c3ad4fdb199d01151c65.jpg","after":"frames/502810ca15221d0800b2cdeb.jpg","w":1200,"h":744},{"id":"nikita-bath","title":"Ванная у Никиты","caption":"Полотенцесушитель, зеркало и тумба с раковиной на фоне светлой и тёмной плитки.","chapter":"Квартира Никиты","topic":"homes","before":"frames/bf74dcb5802ca47aa4bf9e30.jpg","after":"frames/ccb40252bf647fa83e2deadf.jpg","w":1200,"h":744},{"id":"nikita-shower","title":"Душ над ванной","caption":"На тёмной стене видны светлые прожилки, флаконы и душевая лейка.","chapter":"Квартира Никиты","topic":"homes","before":"frames/5d47920c20bdaffa208ef159.jpg","after":"frames/9421ee28301138b0ad7940e0.jpg","w":1200,"h":744},{"id":"nikita-balcony","title":"Рабочее место на лоджии","caption":"У окна стоит кресло, вдоль стены — стеллаж. С третьего этажа видны кроны деревьев.","chapter":"Квартира Никиты","topic":"homes","before":"frames/78e177139ee48d2ceb161062.jpg","after":"frames/2e6582cd362a5478182074d1.jpg","w":1200,"h":744},{"id":"nikita-mobile","title":"Гостиная на телефоне","caption":"Диван и ёлка в вертикальном окне браузера. Обратите внимание на текстуру обивки.","chapter":"Квартира Никиты","topic":"homes","before":"frames/bc32ecff54bdf63b62b23740.jpg","after":"frames/4dc08d68291787fe0850c48b.jpg","w":255,"h":523},{"id":"photo-lancer-front","title":"Чёрный Lancer X","caption":"Ракурс со стороны переднего крыла. На капоте и ветровом стекле отражаются дома.","chapter":"Lancer X","topic":"vehicles","after":"frames/55a478e906e8c3f934d15b8d.jpg","w":1300,"h":800},{"id":"photo-lancer-rear","title":"Задние фонари","caption":"Вид сзади на спойлер, фонари и колёсные диски у перехода.","chapter":"Lancer X","topic":"vehicles","after":"frames/45b7b50c287bc1ba38bf5e38.jpg","w":1300,"h":800},{"id":"photo-lancer","title":"На бульваре","caption":"Машина у тротуара перед зеброй. Внизу видна миникарта района.","chapter":"Lancer X","topic":"vehicles","after":"frames/3c6e9c945ae3cc4af4baa65e.jpg","w":1120,"h":696},{"id":"photo-third","title":"Камера за машиной","caption":"Из-за багажника видны дорога, размеченный переход и витрины вдоль улицы.","chapter":"Lancer X","topic":"vehicles","after":"frames/460fc9061fade3c071f035b4.jpg","w":1120,"h":696},{"id":"photo-lancer-passenger","title":"С переднего сиденья","caption":"Справа от водителя хорошо видны руль, подголовник и центральная консоль.","chapter":"Lancer X","topic":"vehicles","after":"frames/27d17bf3bf4a9b09023df5a5.jpg","w":1300,"h":800},{"id":"photo-cockpit-passenger","title":"Водитель за рулём","caption":"Взгляд с пассажирского места на игрока в шапке и наушниках.","chapter":"Lancer X","topic":"vehicles","after":"frames/4e9eb6ffd73062bccf12ef58.jpg","w":1024,"h":640},{"id":"photo-cockpit","title":"Место водителя","caption":"Приборы и миникарта перед водителем. В правом нижнем углу видны клавиши управления машиной.","chapter":"Lancer X","topic":"vehicles","after":"frames/9ff5729ab21bf3cd066d9e78.jpg","w":1120,"h":696},{"id":"photo-cockpit-left","title":"Поворот налево","caption":"Левая и правая руки меняют положение вместе с рулевым колесом.","chapter":"Lancer X","topic":"vehicles","after":"frames/36efd6c82285f86630014fb1.jpg","w":1100,"h":680},{"id":"photo-cockpit-right","title":"Поворот направо","caption":"Так выглядит руль из салона в противоположном повороте.","chapter":"Lancer X","topic":"vehicles","after":"frames/761a362016bf5c4c36aab9e7.jpg","w":1100,"h":680},{"id":"photo-cockpit-shift","title":"Селектор передач","caption":"Водитель переводит правую руку с руля на рычаг центрального тоннеля.","chapter":"Lancer X","topic":"vehicles","after":"frames/4f7f178e30db5346967bf9f1.jpg","w":1100,"h":680},{"id":"photo-cockpit-handbrake","title":"Ручной тормоз","caption":"Вид вниз на приборную панель и руку у стояночного тормоза.","chapter":"Lancer X","topic":"vehicles","after":"frames/80c7b1e3129669ff605a9a77.jpg","w":1100,"h":680},{"id":"photo-cockpit-radio","title":"Магнитола в салоне","caption":"Рука водителя тянется к кнопкам под оранжевым дисплеем.","chapter":"Lancer X","topic":"vehicles","after":"frames/2cd7c904bffcea67ec36b2d3.jpg","w":1100,"h":680},{"id":"photo-impacts-approach","title":"Перед столкновением","caption":"На 15-й Парковой Lancer развернулся поперёк полосы перед светлым фургоном.","chapter":"Столкновение","topic":"vehicles","after":"frames/3163820a0e87ee4eefd8c6c2.jpg","w":1120,"h":680},{"id":"photo-impacts-contact","title":"Момент удара","caption":"Вид сбоку на контакт кузовов в потоке машин.","chapter":"Столкновение","topic":"vehicles","after":"frames/effe9026ace74d6ec6c7216e.jpg","w":1120,"h":680},{"id":"photo-impacts-slide","title":"После удара","caption":"Фургон ушёл в сторону. Lancer продолжил скольжение по проезжей части.","chapter":"Столкновение","topic":"vehicles","after":"frames/ac3aa1b9a9b442de25c77c14.jpg","w":1120,"h":680},{"id":"photo-inventory","title":"Инвентарь","caption":"Так выглядел ранний экран выбора оружия с клавишами быстрого доступа.","chapter":"Арсенал","topic":"combat","after":"frames/189f9e685bbc88a124e15ab1.jpg","w":1024,"h":640},{"id":"photo-armed","title":"С автоматом за плечом","caption":"Камера следует за персонажем с оружием на прогулке по бульвару.","chapter":"Арсенал","topic":"combat","after":"frames/a89c77b28db606a1ecfd30c2.jpg","w":1024,"h":640},{"id":"photo-armed-fire","title":"Выстрел от третьего лица","caption":"Вспышка у ствола автомата в момент выстрела. В углу виден оставшийся боезапас.","chapter":"Арсенал","topic":"combat","after":"frames/356b170d3e7388c96c95e13d.jpg","w":1024,"h":640},{"id":"photo-armed-reload","title":"Перезарядка со стороны","caption":"Персонаж опустил оружие. В центре экрана видно кольцо ожидания.","chapter":"Арсенал","topic":"combat","after":"frames/b383891db822959a37cc9814.jpg","w":1024,"h":640},{"id":"photo-rifle","title":"Автомат в руках","caption":"Вид от первого лица на раннюю модель с деревянным цевьём.","chapter":"Арсенал","topic":"combat","after":"frames/fe95e8ecfd596764bf6a51e0.jpg","w":1024,"h":640},{"id":"photo-rifle-fire","title":"Вспышка у ствола","caption":"Автомат приподнялся после выстрела. Возле мушки видна короткая вспышка.","chapter":"Арсенал","topic":"combat","after":"frames/ecd191683d6152c88ece86ab.jpg","w":1024,"h":640},{"id":"photo-rifle-insert","title":"Магазин автомата","caption":"Ракурс от первого лица в середине анимации смены магазина.","chapter":"Арсенал","topic":"combat","after":"frames/f051e42d3162a159712e7bbf.jpg","w":1024,"h":640},{"id":"photo-rifle-bolt","title":"Движение затвора","caption":"Рука над ствольной коробкой в заключительной части перезарядки.","chapter":"Арсенал","topic":"combat","after":"frames/0d57146c536394ef48ee8406.jpg","w":1024,"h":640},{"id":"photo-pistol","title":"Пистолет","caption":"Ранний вид с пистолетом от первого лица и подсказкой в центре экрана.","chapter":"Арсенал","topic":"combat","after":"frames/54937d7572b8d150aeaf2bf3.jpg","w":1024,"h":640},{"id":"photo-pistol-fire","title":"Выстрел из пистолета","caption":"Кадр отдачи. Видна вспышка и положение рук.","chapter":"Арсенал","topic":"combat","after":"frames/b54b3d9b53bfbdbcd14ac1e5.jpg","w":1024,"h":640},{"id":"photo-pistol-insert","title":"Магазин пистолета","caption":"Левая рука подносит магазин к рукоятке.","chapter":"Арсенал","topic":"combat","after":"frames/52f5ff0fdc65e33c509ce9a7.jpg","w":1024,"h":640},{"id":"photo-pistol-bolt","title":"Затвор пистолета","caption":"Крупный план рук в конце перезарядки.","chapter":"Арсенал","topic":"combat","after":"frames/09c1711f7ae62c29b56f6f05.jpg","w":1024,"h":640},{"id":"photo-grenade","title":"Граната","caption":"Граната в руке в нижней части экрана перед броском.","chapter":"Арсенал","topic":"combat","after":"frames/76b22f2671fac62020187cae.jpg","w":1024,"h":640},{"id":"photo-grenade-fire","title":"Момент броска","caption":"Граната уже покинула руку и пролетает перед камерой.","chapter":"Арсенал","topic":"combat","after":"frames/4574738e383de8917dcd9550.jpg","w":1024,"h":640},{"id":"photo-launcher","title":"Гранатомёт","caption":"Ракурс от первого лица в начале выбора гранатомёта.","chapter":"Арсенал","topic":"combat","after":"frames/361fb86204c95927d0eb539b.jpg","w":1024,"h":640},{"id":"photo-launcher-fire","title":"Выстрел из гранатомёта","caption":"Вспышка перед стволом на фоне деревьев и скамеек.","chapter":"Арсенал","topic":"combat","after":"frames/e44290dc771749eae35c7fb2.jpg","w":1024,"h":640},{"id":"photo-launcher-reload","title":"Перезарядка гранатомёта","caption":"Гранатомёт повёрнут в сторону перед подачей следующего заряда.","chapter":"Арсенал","topic":"combat","after":"frames/db8d2c822aadc0578bf886bc.jpg","w":1024,"h":640},{"id":"photo-launcher-insert","title":"Смена заряда","caption":"Оружие и обе руки в середине анимации перезарядки.","chapter":"Арсенал","topic":"combat","after":"frames/266961efbe42601aac0423fd.jpg","w":1024,"h":640},{"id":"photo-car-aim","title":"Машина в прицеле","caption":"Через ограду виден красный автомобиль у противоположного тротуара.","chapter":"Арсенал","topic":"combat","after":"frames/b5ea06677f2759fbcc59c3a7.jpg","w":1024,"h":640},{"id":"photo-car-explosion","title":"Взрыв на дороге","caption":"Кадр вспышки на месте автомобиля после попадания.","chapter":"Арсенал","topic":"combat","after":"frames/df510d95e89873bc4169dfc1.jpg","w":1024,"h":640},{"id":"photo-car-burning","title":"Огонь и дым","caption":"Над потемневшим кузовом автомобиля поднимается дым.","chapter":"Арсенал","topic":"combat","after":"frames/7fbb55b3ff7d9ccad448c501.jpg","w":1024,"h":640},{"id":"photo-respawn","title":"До возвращения в игру","caption":"Экран после гибели персонажа. В центре идёт отсчёт до возрождения.","chapter":"Арсенал","topic":"combat","after":"frames/4cee6fd76863faccd8844e19.jpg","w":1024,"h":640},{"id":"photo-wardrobe","title":"Гардероб","caption":"Окно выбора одежды с палитрой и поворотом модели. На персонаже бирюзовое худи.","chapter":"Персонажи","topic":"people","after":"frames/fe3349b62dced6ead05e9370.jpg","w":1180,"h":760},{"id":"photo-outfit","title":"Готовый образ","caption":"Пример комплекта с тёмно-зелёным верхом, шапкой и аксессуарами.","chapter":"Персонажи","topic":"people","after":"frames/99606462503af53f4bda359f.jpg","w":1180,"h":760},{"id":"photo-portrait","title":"Редактор лица","caption":"Крупный план с очками, наушниками и усами. Справа видны настройки внешности.","chapter":"Персонажи","topic":"people","after":"frames/ce0a2ed555738e34afb5be43.jpg","w":1180,"h":760},{"id":"photo-wardrobe-mobile","title":"Гардероб на телефоне","caption":"В узком окне персонаж показан над панелью одежды и цвета.","chapter":"Персонажи","topic":"people","after":"frames/dbbfa33d0fd49ef6e0af6b90.jpg","w":390,"h":844},{"id":"photo-third-person","title":"Камера за спиной","caption":"Вид на игрока с рюкзаком от третьего лица в центре бульвара.","chapter":"Персонажи","topic":"people","after":"frames/3fc5aaec85c40705c4837147.jpg","w":1180,"h":760},{"id":"photo-gesture","title":"Жест от первого лица","caption":"Архивный кадр анимации руки персонажа на фоне бульвара.","chapter":"Персонажи","topic":"people","after":"frames/6f1860bdcde90a3bbc02ff01.jpg","w":1120,"h":696},{"id":"photo-quarter","title":"Квартал сверху","caption":"Дома, дворовые проезды и зелёный бульвар в режиме обзора с высоты.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/d10844422f92b453cf32c37b.jpg","w":1440,"h":864},{"id":"photo-district-map","title":"Карта района","caption":"Экран общей карты с улицами и ранним списком точек быстрого перехода.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/5b8d6c93f464b618bfa71505.jpg","w":1100,"h":672},{"id":"photo-boulevard","title":"Измайловский бульвар","caption":"Пешеходная дорожка со скамейками, урнами и фонарями. Слева виден торец жилого дома.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/7e6bc19c11e1ebb7ece3cf72.jpg","w":1440,"h":864},{"id":"photo-storefront","title":"Магазин у перехода","caption":"Витрины с зелёной полосой, ограда и деревья на углу Измайловского бульвара.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/af5101dfd9bdde99da3449f9.jpg","w":1440,"h":864},{"id":"photo-house71","title":"Кирпичный дом 71","caption":"Ранний вид на первые этажи со стороны 15-й Парковой.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/9b3e0a511eb6dd998443730d.jpg","w":1440,"h":864},{"id":"photo-parkovaya","title":"Дом 71 от перекрёстка","caption":"С тротуара через дорогу видна высота дома и линия окон вдоль улицы.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/3927fb53a2154643c1c17c52.jpg","w":1440,"h":864},{"id":"photo-east","title":"Восточный конец бульвара","caption":"Высокий дом с полосой тёмного остекления за ограждением пешеходной дорожки.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/b9d3874b670e243c904280ba.jpg","w":1440,"h":864},{"id":"photo-north","title":"На север по Парковой","caption":"Под деревьями вдоль старых пятиэтажек проходит узкий тротуар.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/49dbd7b09fd9a8e01da69c2f.jpg","w":1440,"h":864},{"id":"photo-lilac","title":"Сиреневый бульвар","caption":"Вдоль первых этажей тянутся вывески и витрины. Справа — прохожий у магазина.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/a04e9b2c33b656285f6a8f2b.jpg","w":1440,"h":864},{"id":"photo-shops","title":"«Модный бульвар»","caption":"Торцевая витрина магазина на первом этаже жилого дома.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/9bbe418b489f717940223e37.jpg","w":1440,"h":864},{"id":"photo-school","title":"Школьное здание","caption":"Длинные ряды окон и входные двери со стороны двора.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/8939ddcb91263dc6506faa69.jpg","w":1440,"h":864},{"id":"photo-park9","title":"У перехода на 9-й Парковой","caption":"Вид от пешеходной дорожки на перекрёсток и машины на соседних полосах.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/f90fda11af1fee68c80605de.jpg","w":1040,"h":616},{"id":"photo-tram","title":"Трамвайные пути","caption":"Линия на Первомайской улице рядом с зелёной разделительной полосой.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/bbfb80a1120a89697163a666.jpg","w":1040,"h":616},{"id":"photo-district-centre","title":"«Первомайский» с тротуара","caption":"Перед фасадом торгового центра проходит трамвайная линия. Вдоль неё идут прохожие.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/b64d149cbba00f88b764b450.jpg","w":1040,"h":616},{"id":"photo-sofia","title":"«София» с тротуара","caption":"Изгиб витража у входа в торговый центр и широкая площадка перед ним.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/ac8009918fc17babaf1a0ace.jpg","w":1100,"h":672},{"id":"photo-mall","title":"На Щёлковском шоссе","caption":"Взгляд вдоль стеклянного фасада торгового центра с тротуара.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/029e23924de4006b06bab3b9.jpg","w":1100,"h":672},{"id":"photo-night","title":"Окна после заката","caption":"Линия освещённых витрин под тёмными этажами жилого дома.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/5599917f3bd22550ef9f9ea2.jpg","w":1120,"h":696},{"id":"photo-mkad","title":"У МКАД","caption":"Край игровой карты. За зелёной разделительной полосой проезжают автомобили.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/d952a1f5a074ee5791e4fbb5.jpg","w":1140,"h":710},{"id":"photo-west-mobile","title":"Западная часть на телефоне","caption":"Узкий экран с ранними элементами управления, миникартой и видом вдоль дороги.","chapter":"Улицы Измайлова","topic":"streets","after":"frames/627521a4547d52446e0360c7.jpg","w":390,"h":844},{"id":"photo-kremlin","title":"Измайловский кремль","caption":"Переход через мост к воротам с башенками и цветными крышами.","chapter":"Запад Измайлова","topic":"streets","after":"frames/01af94769dc9a5c422417a68.jpg","w":1140,"h":710},{"id":"photo-island","title":"Измайловский остров","caption":"Покровский собор на газоне за дорожкой и скамьями.","chapter":"Запад Измайлова","topic":"streets","after":"frames/00ff2853b9148c176b7d58bd.jpg","w":1140,"h":710},{"id":"photo-pond","title":"У пруда","caption":"Вид с узкого пешеходного мостика в сторону деревьев на берегу.","chapter":"Запад Измайлова","topic":"streets","after":"frames/5590ea7cb261aba41f977d07.jpg","w":1140,"h":710},{"id":"photo-park","title":"В парке","caption":"В просвете между стволами видны тропинки и солнечные пятна на траве.","chapter":"Запад Измайлова","topic":"streets","after":"frames/7d2c84227226cd7a8d590b35.jpg","w":1140,"h":710},{"id":"photo-partizanskaya","title":"Метро «Партизанская»","caption":"Фасад наземного вестибюля с колоннами и названием станции.","chapter":"Запад Измайлова","topic":"streets","after":"frames/d61838b471f505f84427d321.jpg","w":1140,"h":710},{"id":"photo-hotels","title":"Гостиницы «Измайлово»","caption":"Высотные корпуса от тротуара у первого этажа.","chapter":"Запад Измайлова","topic":"streets","after":"frames/13794beeb7b9788d2233c873.jpg","w":1140,"h":710},{"id":"photo-vostochny","title":"Восточный вокзал","caption":"Пешеходная дорожка вдоль зелёной зоны рядом с вокзалом.","chapter":"Запад Измайлова","topic":"streets","after":"frames/db17034ce0b60828afddd973.jpg","w":1140,"h":710},{"id":"photo-streets-stop","title":"Под навесом","caption":"Павильон у Московского театра теней со стороны скамьи.","chapter":"Остановки","topic":"vehicles","after":"frames/2c637fdfa502a1c8230f50ff.jpg","w":1200,"h":744},{"id":"photo-schelkovskaya","title":"Метро «Щёлковская»","caption":"На снегу видны следы дорожек перед входом. Справа стеклянная стена торгового центра.","chapter":"Зимние улицы","topic":"winter","after":"frames/97bf3bfdaf04e40c7d093bff.jpg","w":1100,"h":672},{"id":"photo-winter-night","title":"«София» зимней ночью","caption":"Вывески над стеклянным фасадом на фоне ночного неба.","chapter":"Зимние улицы","topic":"winter","after":"frames/f7399e1633bb97eb1408c8a4.jpg","w":1100,"h":672},{"id":"photo-winter","title":"Зимний бульвар","caption":"Вид от заснеженной зебры на магазины и окна дома 67.","chapter":"Зимние улицы","topic":"winter","after":"frames/fed91d46a70bd44f5b9cd9b7.jpg","w":1100,"h":672},{"id":"photo-yards-winter","title":"Скамьи во дворе дома 71","caption":"Снег покрыл дорожки и площадку перед входом в дом.","chapter":"Зимний двор","topic":"winter","after":"frames/ca9e187f6a435932388130ba.jpg","w":1200,"h":744},{"id":"photo-court71","title":"С площадки к дому 71","caption":"Из-за кустов видны дорожка к подъезду и ряд окон внутреннего двора.","chapter":"Дворовые проезды","topic":"yards","after":"frames/46f52d1b1eec5bb9b1a61277.jpg","w":1440,"h":864},{"id":"photo-northern-yard","title":"За пятиэтажкой","caption":"Дорожка между живой изгородью и детской площадкой в глубине квартала.","chapter":"Дворовые проезды","topic":"yards","after":"frames/ef0b529ef182444b057d44d9.jpg","w":1440,"h":864},{"id":"photo-gardens","title":"Игровая площадка у сада","caption":"Качели и лестницы рядом с двухэтажным зданием с оранжевыми вставками.","chapter":"Дворовые проезды","topic":"yards","after":"frames/62691e7c70747e679e73d4fc.jpg","w":1440,"h":864},{"id":"photo-stadium","title":"Школьный стадион","caption":"Футбольные ворота, разметка поля и беговые дорожки по периметру.","chapter":"Дворовые проезды","topic":"yards","after":"frames/6e607f73c46618ce99397f06.jpg","w":1440,"h":864},{"id":"photo-yard-original","title":"Ранний двор дома 67","caption":"Так выглядели балконы и узкая дверь подъезда в ранней модели дома.","chapter":"Дворовые проезды","topic":"yards","after":"frames/1162a99bab039ea16444a551.jpg","w":1280,"h":768},{"id":"photo-yard","title":"Дом 67 у подъезда","caption":"Вид от дорожки на крыльцо, решётки и кондиционеры под окнами.","chapter":"Дворовые проезды","topic":"yards","after":"frames/c73d3d87771166c477d1fbe2.jpg","w":1440,"h":864},{"id":"photo-yards-yard","title":"Измайловский бульвар, 67 к1","caption":"У северных входов видны красные ограждения и зелёные лавки под деревьями.","chapter":"Измайловские дворы","topic":"yards","after":"frames/359bb8f03ba483fabf499a92.jpg","w":1200,"h":744},{"id":"photo-yards-yard672","title":"Измайловский бульвар, 67 к2","caption":"Тёмно-красная дверь, светлый первый этаж и узкие окна лестничной клетки.","chapter":"Измайловские дворы","topic":"yards","after":"frames/d526cc87976033f16b1b6934.jpg","w":1200,"h":744},{"id":"photo-yards-yard631","title":"Измайловский бульвар, 63/12 к1","caption":"Охристые стены, тёмно-зелёные балконы и берёзы перед домом.","chapter":"Измайловские дворы","topic":"yards","after":"frames/c87ee27893d960b92c9334e8.jpg","w":1200,"h":744},{"id":"photo-yards-yard14","title":"13-я Парковая, 14","caption":"У крыльца видны поручни и козырёк. У земли — оконные решётки и продухи.","chapter":"Измайловские дворы","topic":"yards","after":"frames/7bd39fa5995453e969c590f4.jpg","w":1200,"h":744},{"id":"photo-yards-play26","title":"На 15-й Парковой, 26","caption":"За качалками и каруселью видны домики и стол для настольного тенниса.","chapter":"Измайловские дворы","topic":"yards","after":"frames/98c277ddc483ffff7dc17be6.jpg","w":1200,"h":744},{"id":"photo-yards-play42","title":"На 13-й Парковой, 42","caption":"Два игровых комплекса с горками и лестницами под деревьями во дворе.","chapter":"Измайловские дворы","topic":"yards","after":"frames/a312283f5a5b8b44b3063c24.jpg","w":1200,"h":744},{"id":"photo-yards-garden","title":"Сад у дома 71","caption":"Посреди двора высажены кустарники. Дорожки расходятся к подъездам и скамьям.","chapter":"Измайловские дворы","topic":"yards","after":"frames/58a9734d1f6cac6fc7565c20.jpg","w":1200,"h":744},{"id":"photo-yards-bench","title":"Скамьи под открытым небом","caption":"Площадка со светлыми деревянными скамьями на фоне краснокирпичного дома.","chapter":"Измайловские дворы","topic":"yards","after":"frames/4b37ee4611bbabcaeccd9c02.jpg","w":1200,"h":744},{"id":"photo-yards-parking","title":"Парковка дома 71","caption":"За газоном видны машины вдоль внутреннего фасада и башни дома.","chapter":"Измайловские дворы","topic":"yards","after":"frames/6d827136aa7128034d0e7788.jpg","w":1200,"h":744},{"id":"photo-yards-path","title":"От дорожки к подъезду","caption":"Прямая дорожка к стеклянным дверям проходит между группами кустарников.","chapter":"Измайловские дворы","topic":"yards","after":"frames/3bebc7c5b9c92c9a0aa29f4c.jpg","w":1200,"h":744},{"id":"photo-yards-porch","title":"Под лоджиями","caption":"Вертикальные полосы остекления уходят вверх от входа до крыши.","chapter":"Измайловские дворы","topic":"yards","after":"frames/48e8c597a234d6756d08e1eb.jpg","w":1200,"h":744},{"id":"photo-yards-wing","title":"Окна во двор","caption":"Прямой вид на кирпичную стену и остеклённые лоджии из внутреннего сада.","chapter":"Измайловские дворы","topic":"yards","after":"frames/c467933eb59b3637a3358651.jpg","w":1200,"h":744},{"id":"photo-yards-mobile","title":"Ночной двор на телефоне","caption":"Свет в отдельных окнах и тёмный силуэт скамьи в вертикальном кадре.","chapter":"Измайловские дворы","topic":"yards","after":"frames/3b19c92906519b994d3c9ce9.jpg","w":255,"h":523},{"id":"photo-nikita-porch","title":"Единственный подъезд","caption":"Дом 7 к2 на Измайловском проезде. Вход с невысоким крыльцом находится со двора.","chapter":"Дом Никиты","topic":"homes","after":"frames/1fcc45ba67603be718b6e276.jpg","w":1200,"h":744},{"id":"photo-nikita-shop","title":"У магазина","caption":"Витрины и двери магазина по пути от улицы к подъезду.","chapter":"Дом Никиты","topic":"homes","after":"frames/81ad7cd14de09157973086a2.jpg","w":1200,"h":744},{"id":"photo-nikita-glazing","title":"Вдоль остекления","caption":"Узкая лоджия со светлыми рамами. Слева видны окна соседнего корпуса.","chapter":"Дом Никиты","topic":"homes","after":"frames/318127aead05ba2efc7521dc.jpg","w":1200,"h":744},{"id":"photo-nikita-view","title":"С третьего этажа","caption":"Из квартиры Никиты виден газон с деревьями в сторону Измайловского проезда.","chapter":"Дом Никиты","topic":"homes","after":"frames/9c42c0366458c6a15d681d97.jpg","w":1200,"h":744},{"id":"photo-nikita-night","title":"Ночной вид у Никиты","caption":"Вечером из окна видна крона дерева на фоне огней противоположного дома.","chapter":"Дом Никиты","topic":"homes","after":"frames/bff083b85052628cc199e981.jpg","w":1200,"h":744},{"id":"photo-flat-before-living","title":"Первая гостиная","caption":"На раннем плане диван и телевизор стояли в отдельной комнате.","chapter":"Олег · первый план","topic":"homes","after":"frames/1f6654054c6ee6e207ef6296.jpg","w":1200,"h":744},{"id":"photo-flat-before-sofa","title":"У телевизора","caption":"Вид от стены с телевизором на дверной проём в ранней гостиной.","chapter":"Олег · первый план","topic":"homes","after":"frames/b6b4ce6b8361cf757cd2b3e9.jpg","w":1200,"h":744},{"id":"photo-flat-before-cooker","title":"Стол на ранней кухне","caption":"Вид от окна в коридор. На столе видны посуда и фрукты.","chapter":"Олег · первый план","topic":"homes","after":"frames/08523d5c63068ed83c7cdb96.jpg","w":1200,"h":744},{"id":"photo-flat-before-entry","title":"Первый коридор","caption":"Вид со стороны входа в квартиру до изменения расположения комнат.","chapter":"Олег · первый план","topic":"homes","after":"frames/50c2782924bff079c354a311.jpg","w":1200,"h":744},{"id":"photo-flat-before-hall","title":"Первая прихожая","caption":"Вешалка рядом с входной дверью и открытый проход в санузел.","chapter":"Олег · первый план","topic":"homes","after":"frames/51f89b1dea4a31f4cef8f9e3.jpg","w":1200,"h":744},{"id":"photo-flat-before-mirror","title":"У окна Олега","caption":"Небольшой столик с зеркалом и экраном на светлой стене.","chapter":"Олег · первый план","topic":"homes","after":"frames/7be00d0f50d44c47690be86d.jpg","w":1200,"h":744},{"id":"photo-flat-before-projector","title":"Первый экран проектора","caption":"Вид от кровати на стену с экраном и зеркалом у окна.","chapter":"Олег · первый план","topic":"homes","after":"frames/9c4bc8478963e96878732ced.jpg","w":1200,"h":744}]}]}
+const $=id=>document.getElementById(id)
+const all=selector=>document.querySelectorAll(selector)
+const flat=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\d]+/gu,' ').trim()
+const topics={all:'Все',...archive.topics}
+const full=$('full')
+let chapter, topic, paired, mode='split', shown=[], index=0
+let split=38
+let selected
+const lazy='IntersectionObserver' in window && new IntersectionObserver(entries=>{
+  for (const {target,isIntersecting} of entries) {
+    if (!isIntersecting || !target.isConnected) continue
+    target.src=target.dataset.src
+    lazy.unobserve(target)
+  }
+},{rootMargin:'70px 0px'})
+for (const version of [...archive.chapters].reverse()) {
+  $('version').add(new Option(version.tag,version.tag))
+  for (const row of version.rows) {
+    row.search=flat([row.chapter,row.title,row.caption,topics[row.topic]].join(' '))
+  }
+}
+$('version').disabled=archive.chapters.length===1
+for (const [key,label] of Object.entries(topics)) {
+  const button=document.createElement('button')
+  const count=document.createElement('span')
+  count.className='count'
+  button.className='topic'
+  button.dataset.topic=key
+  button.append(label,count)
+  button.onclick=()=>{
+    topic=key
+    draw()
+    $('show').scrollIntoView({block:'start'})
+  }
+  $('topics').append(button)
+}
+
+function position(value) {
+  $('position').value=value
+  $('frame').style.setProperty('--split',value+'%')
+}
+function displayMode() {
+  const active=paired?mode:'single'
+  $('viewer').dataset.mode=active
+  $('modes').hidden=!paired
+  $('help').textContent=paired
+    ? active==='split'?'Потяните разделитель, чтобы сравнить кадры.':'Выберите «Вместе», чтобы вернуть разделитель.'
+    : 'Отдельный игровой снимок. У этого кадра нет пары.'
+  for (const button of all('button[data-mode]')) {
+    button.setAttribute('aria-pressed',button.dataset.mode===active)
+  }
+  position(active==='split'?split:active==='before'?100:0)
+}
+$('position').oninput=e=>position(split=Number(e.target.value))
+for (const button of all('button[data-mode]')) {
+  button.onclick=()=>{
+    mode=button.dataset.mode
+    if (mode==='split' && (split===0 || split===100)) split=50
+    displayMode()
+  }
+}
+
+function render(i, updateHash=true) {
+  if (!shown.length) return
+  index=(i+shown.length)%shown.length
+  const row=shown[index]
+  const [oldLabel,newLabel]=row.labels || chapter.labels
+  $('old').textContent=oldLabel
+  $('new').textContent=newLabel
+  $('frame').style.setProperty('--ratio',row.w/row.h)
+  $('error').hidden=true
+  const picture=(id,path,label)=>{
+    const image=$(id)
+    image.alt=path?row.title+' · '+label:''
+    image.onerror=()=>{ if (image.hasAttribute('src')) $('error').hidden=false }
+    if (!path) image.removeAttribute('src')
+    else if (image.getAttribute('src')!==path) image.src=path
+  }
+  picture('after',row.after,paired?newLabel:'Архивный кадр')
+  picture('before',row.before,oldLabel)
+  $('chapter').textContent=topics[row.topic]===row.chapter?row.chapter:topics[row.topic]+' · '+row.chapter
+  $('title').textContent=$('fullTitle').textContent=row.title.replace(/(\d)-(?=[яйюе])/gu,'$1‑')
+  $('caption').textContent=row.caption
+  $('number').textContent=$('fullNumber').textContent=
+    String(index+1).padStart(2,'0')+' / '+String(shown.length).padStart(2,'0')
+  for (const arrow of all('.prev,.next')) arrow.disabled=shown.length<2
+  selected?.removeAttribute('aria-current')
+  selected=$('grid').children[index]
+  selected.setAttribute('aria-current','true')
+  displayMode()
+  const hash='#'+chapter.tag+'/'+topic+'/'+row.id
+  if (updateHash && location.hash!==hash) history.replaceState(null,'',hash)
+}
+
+function thumb(row,i) {
+  const button=document.createElement('button')
+  button.className='thumb'+(row.w<row.h?' portrait':'')
+  button.dataset.shot=row.id
+  button.innerHTML='<figure><img loading="lazy" decoding="async" fetchpriority="low" alt="">'+
+    '<span><svg aria-hidden="true"><use href="#'+(paired?'pairIcon':'stillIcon')+'"/></svg></span></figure><b></b><small></small>'
+  const image=button.querySelector('img')
+  image.width=row.w
+  image.height=row.h
+  if (lazy) {
+    image.dataset.src=row.after
+    lazy.observe(image)
+  } else image.src=row.after
+  button.querySelector('b').textContent=row.title
+  button.querySelector('small').textContent=row.chapter
+  button.onclick=()=>{
+    render(i)
+    $('show').scrollIntoView({block:'start'})
+    $('title').focus({preventScroll:true})
+  }
+  return button
+}
+
+function draw(current, updateHash=true) {
+  if (lazy) lazy.disconnect()
+  const tokens=flat($('search').value).split(' ')
+  const found=chapter.rows.filter(row=>tokens.every(word=>row.search.includes(word)))
+  const available=found.filter(row=>topic==='all' || topic===row.topic)
+  const count=available.filter(row=>row.before).length
+  const singles=available.length-count
+  if (available.length && (!count || !singles)) paired=Boolean(count)
+  for (const [key,n,active] of [['pairs',count,paired],['stills',singles,!paired]]) {
+    $(key).querySelector('.count').textContent=n
+    $(key).disabled=!n
+    $(key).setAttribute('aria-pressed',active)
+    $(key).hidden=key==='stills' && !chapter.rows.some(row=>!row.before)
+  }
+  for (const button of all('.topic')) {
+    const name=button.dataset.topic
+    const n=name==='all'?found.length:found.filter(row=>row.topic===name).length
+    button.querySelector('.count').textContent=n
+    button.hidden=name!=='all' && !chapter.rows.some(row=>row.topic===name)
+    button.disabled=!n && name!==topic && name!=='all'
+    button.setAttribute('aria-pressed',name===topic)
+  }
+  shown=available.filter(row=>Boolean(row.before)===paired)
+  $('show').hidden=!shown.length
+  $('empty').hidden=Boolean(shown.length)
+  $('grid').replaceChildren(...shown.map(thumb))
+  render(Math.max(0,shown.findIndex(row=>row.id===current)),updateHash)
+}
+
+function activate() {
+  const [tag,group,id]=location.hash.slice(1).split('/')
+  chapter=archive.chapters.find(entry=>entry.tag===tag) || archive.chapters.at(-1)
+  $('version').value=chapter.tag
+  $('report').href='../versions/'+chapter.tag+'.html'
+  $('intro').textContent=chapter.intro
+  document.title='Восточное Измайлово · Галерея '+chapter.tag
+  const item=chapter.rows.find(row=>row.id===(id||group))
+  topic=Object.hasOwn(topics,group) && (!item || item.topic===group)?group:'all'
+  mode='split'
+  paired=!item || Boolean(item.before)
+  $('search').value=''
+  draw(item?.id,false)
+}
+$('version').onchange=e=>{location.hash=e.target.value}
+window.addEventListener('hashchange',activate)
+$('pairs').onclick=()=>{paired=true;draw();$('show').scrollIntoView({block:'start'})}
+$('stills').onclick=()=>{paired=false;draw();$('show').scrollIntoView({block:'start'})}
+$('search').oninput=()=>draw()
+$('clear').onclick=()=>{
+  $('search').value=''
+  topic='all'
+  draw()
+  $('search').focus()
+}
+$('back').onclick=()=>window.scrollTo({top:0})
+$('locate').onclick=()=>{
+  selected?.scrollIntoView({block:'center'})
+  selected?.focus({preventScroll:true})
+}
+for (const arrow of all('.prev,.next')) {
+  arrow.onclick=()=>render(index+(arrow.classList.contains('prev')?-1:1))
+}
+function expand(open) {
+  $('expand').querySelector('use').setAttribute('href',open?'#closeIcon':'#openIcon')
+  $('expand').setAttribute('aria-label',open?'Свернуть':'Развернуть на весь экран')
+  if (open) {
+    full.prepend($('viewer'))
+    full.showModal()
+  } else $('stage').append($('viewer'))
+  $('expand').focus({preventScroll:true})
+}
+$('expand').onclick=()=>full.open ? full.close() : expand(true)
+full.onclose=()=>expand(false)
+document.addEventListener('keydown',event=>{
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.matches('input,select')) return
+  if (event.key!=='ArrowRight' && event.key!=='ArrowLeft') return
+  event.preventDefault()
+  render(index+(event.key==='ArrowRight'?1:-1))
+  if (!full.open && $('show').getBoundingClientRect().bottom<100) $('show').scrollIntoView()
+})
+activate()
+</script>
+</body>
+</html>

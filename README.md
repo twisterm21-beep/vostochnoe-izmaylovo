@@ -1,6 +1,8 @@
 # Восточное Измайлово · v1.1
 
-**[▶ Играть в браузере](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/) &nbsp; · &nbsp; [↓ Скачать ZIP](https://github.com/twisterm21-beep/vostochnoe-izmaylovo/archive/refs/tags/v1.1.zip) &nbsp; · &nbsp; [До и после](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/versions/v1.1.html)**
+**[▶ Играть в браузере](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/) &nbsp; · &nbsp; [↓ Скачать ZIP](https://github.com/twisterm21-beep/vostochnoe-izmaylovo/archive/refs/tags/v1.1.zip) &nbsp; · &nbsp; [Сравнить кадры](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/versions/v1.1.html)**
+
+[Первый онлайн и v1.1](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/versions/v1.1.html#online) · [Самая первая прогулка](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/versions/v1.1.html#first) · [Все кадры по версиям](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/gallery/#v1.1)
 
 Прогулка по Москве от первого и третьего лица. Сверните с Измайловского бульвара во двор, зайдите в квартиру или прокатитесь до метро за рулём Lancer X. Район собран по OpenStreetMap, фотографиям и панорамам. Не все дома и дворы повторяют реальные в точности.
 
@@ -55,6 +57,6 @@
 | --- | --- | --- | --- | --- |
 | [v1.1](https://github.com/twisterm21-beep/vostochnoe-izmaylovo/releases/tag/v1.1) | 2026-12-27 | Первая версия в Git | [Смотреть](https://twisterm21-beep.github.io/vostochnoe-izmaylovo/versions/v1.1.html) | [ZIP](https://github.com/twisterm21-beep/vostochnoe-izmaylovo/archive/refs/tags/v1.1.zip) |
 
-В HTML-сравнении v1.1 доступно пар кадров — 9. Перетащите линию на снимке или переключайте ракурсы стрелками.
+В сравнении v1.1 — 17 пар кадров. Перетащите линию на снимке или переключайте ракурсы стрелками.
 
 Карта © [участники OpenStreetMap](https://www.openstreetmap.org/copyright) · Графика [Three.js](https://threejs.org/).
